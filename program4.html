@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Beranda - Nafas Bumi</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+    <!--=====================================================================HEADER (FIXED) ==============================================================-->
+    <nav class="navbar navbar-expand-lg px-0 navbar-fixed">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html" style="margin-left: 6rem;">
+                <img src="assets/img/logo.jpg" width="120" height="45" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavLapor"
+                aria-controls="navbarNavLapor" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center order-lg-2" id="navbarNavLapor">
+                <div class="navbar-nav nav-menu">
+                    <a href="index.html" class="nav-link">Beranda</a>
+                    <a href="edukasi.html" class="nav-link">Edukasi</a>
+                    <a href="program.html" class="nav-link active">Program</a>
+                    <a href="komunitas.html" class="nav-link">Komunitas</a>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 nav-actions order-lg-3 ms-lg-3">
+                <a href="#" class="nav-link notification-link" aria-label="Notifikasi">
+                    <i class="bi bi-bell"></i>
+                </a>
+                <a href="dashboard user.html" class="nav-link profile-link d-flex align-items-center gap-2"
+                    aria-label="Profil akun" style="margin-right: 6rem;" id="profileLink" aria-haspopup="true"
+                    aria-expanded="false">
+                    <i class="bi bi-person-circle"></i>
+                </a>
+                <div class="profile-popup" id="profilePopup" role="menu" aria-hidden="true">
+                    <a href="login.html" class="popup-btn" role="menuitem">Masuk</a>
+                    <a href="daftar.html" class="popup-btn" role="menuitem">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SPACER - pengganti posisi navbar -->
+    <div class="navbar-spacer"></div>
+
+<!-- ==================================== START: KONTEN UTAMA DETAIL PROGRAM ==================================== -->
+<main class="program-detail-section mb-5">
+    
+    <!-- 1. HERO IMAGE CAROUSEL DENGAN TOMBOL NAVIGASI -->
+    <div class="position-relative w-100 mb-4 program-hero-wrapper" style="max-height: 480px; overflow: hidden; background-color: #000;">
+        <!-- Tombol Kembali (Floating Back Button) -->
+         <a href="program.html#kampanye"
+            onclick="event.preventDefault(); history.back();"
+            class="btn-back-floating position-absolute top-0 start-0 m-3 m-md-4 text-white text-decoration-none d-flex align-items-center justify-content-center"
+            style="z-index: 10;">
+            <i class="bi bi-arrow-left-circle-fill fs-1"></i>
+        </a>
+
+        <!-- Gambar Utama Program -->
+        <img id="programMainImg" src="assets/img/kampanye4.jpg" alt="Gerakan Tanam Bibit untuk Bumi" class="w-100 object-fit-cover" style="height: 380px; object-position: center;">
+
+        <!-- Tombol Panah Kanan Carousel -->
+        <button type="button" class="btn-carousel-next position-absolute top-50 end-0 translate-middle-y me-3 me-md-4 text-dark border-0 rounded-circle d-flex align-items-center justify-content-center shadow" style="z-index: 10;" onclick="nextProgramImage()">
+            <i class="bi bi-chevron-right fs-4"></i>
+        </button>
+
+        <!-- Indicator Dots Carousel -->
+        <div class="position-absolute bottom-0 start-50 translate-middle-x mb-3 d-flex gap-2" style="z-index: 10;" id="carouselDots">
+            <span class="dot-item active"></span>
+            <span class="dot-item"></span>
+            <span class="dot-item"></span>
+            <span class="dot-item"></span>
+        </div>
+    </div>
+
+    <!-- 2. CONTAINER TEKS & DETAIL PROGRAM -->
+    <div class="container" style="max-width: 1050px;">
+        
+        <!-- Judul Program Kampanye -->
+        <h2 class="fw-bold text-dark mb-3 style-program-title" style="color: #20623E !important; font-size: 1.75rem; line-height: 1.35;">
+           Gerakan Tanam Bibit untuk Bumi
+        </h2>
+
+        <!-- Meta Info (Lokasi & Tanggal) -->
+        <div class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom text-secondary small flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2 text-success fw-semibold">
+                <i class="bi bi-geo-alt-fill fs-6" style="color: #20623E;"></i>
+                <span style="color: #20623E;">Jakarta, Jabar, & Banten</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 border px-3 py-1 rounded-pill bg-light">
+                <i class="bi bi-calendar3 fs-6 text-secondary"></i>
+                <span class="text-secondary">Feb - Mei 2026</span>
+            </div>
+        </div>
+
+        <!-- Deskripsi & Paragraf Program -->
+        <div class="program-content text-dark mb-4" style="font-size: 0.95rem; line-height: 1.9; color: #33463d !important;">
+            
+            <p class="mb-4">
+                Hutan mangrove di pesisir utara Jawa semakin menyusut akibat alih fungsi lahan menjadi tambak dan permukiman. Padahal, ekosistem ini berperan penting sebagai benteng alami dari abrasi, tempat pemijahan ikan dan udang, serta penyerap karbon yang efektif. Hilangnya mangrove membuat garis pantai mundur ke daratan dan ekosistem laut kehilangan tempat berkembang biak.
+            </p>
+
+            <p class="mb-4">
+                Program rehabilitasi ini melibatkan masyarakat setempat dalam kegiatan penanaman dan perawatan bibit mangrove. Selain menanam, kami juga memberikan edukasi kepada warga tentang pentingnya menjaga ekosistem pesisir untuk keberlanjutan mata pencaharian mereka, seperti nelayan dan petambak.
+            </p>
+
+            <p class="mb-4">
+                Dengan dana yang terkumpul, kami akan membeli bibit mangrove berkualitas, menyediakan perlengkapan penanaman, serta mendukung kegiatan monitoring dan perawatan selama satu tahun ke depan. Setiap rupiah yang disalurkan akan dilaporkan secara transparan melalui laporan berkala di dashboard kami.
+            </p>
+
+        </div>
+
+        <!-- 3. PROGRESS BAR & RINGKASAN DONASI -->
+        <div class="program-progress-block mb-4 p-3 bg-light rounded-4 border">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-uppercase fw-bold text-secondary" style="font-size: 0.78rem; letter-spacing: 0.5px;">DANA TERKUMPUL</span>
+                <span class="fw-bold fs-6" style="color: #20623E;">60%</span>
+            </div>
+            
+            <!-- Bar Progress -->
+            <div class="progress rounded-pill mb-2" style="height: 8px; background-color: #e8efe9;">
+                <div class="progress-bar rounded-pill" role="progressbar" style="width: 60%; background-color: #20623E;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+
+            <!-- Subtext Keterangan Target -->
+            <div class="d-flex justify-content-between align-items-center text-secondary small" style="font-size: 0.82rem;">
+                <span>Rp600.000.000 dari Rp 1.000.000.000</span>
+                <span>187 donatur</span>
+            </div>
+        </div>
+
+        <!-- 4. TOMBOL UTAMA DONASI -->
+        <div class="d-grid">
+            <button class="btn btn-success py-3 rounded-4 fw-bold fs-6 shadow-sm btn-donasi-submit" style="background-color: #20623E; border-color: #20623E;" onclick="bukaDonasi('mangrove-pesisir')">
+                Donasi
+            </button>
+        </div>
+
+    </div>
+</main>
+
+<!-- ============ MODAL 1: PILIH NOMINAL ============ -->
+<div class="modal fade" id="modalNominal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-success" id="nominalModalTitle">Donasi untuk ...</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body px-4 pb-4">
+                <hr class="mt-0 mb-4">
+                <span class="badge-pill-title mb-4 d-inline-block" id="nominalBadgeTitle"></span>
+
+                <div class="row row-cols-3 g-2 mb-4" id="nominalGrid">
+                    <div class="col"><button type="button" class="nominal-btn w-100" data-nominal="10000">Rp 10.000</button></div>
+                    <div class="col"><button type="button" class="nominal-btn w-100" data-nominal="25000">Rp 25.000</button></div>
+                    <div class="col"><button type="button" class="nominal-btn w-100" data-nominal="50000">Rp 50.000</button></div>
+                    <div class="col"><button type="button" class="nominal-btn w-100" data-nominal="100000">Rp 100.000</button></div>
+                    <div class="col"><button type="button" class="nominal-btn w-100" data-nominal="250000">Rp 250.000</button></div>
+                    <div class="col"><button type="button" class="nominal-btn w-100" data-nominal="lainnya">Nominal Lainnya</button></div>
+                </div>
+
+                <label class="section-label">Nominal lain</label>
+                <input type="number" class="field-input" id="nominalLain" placeholder="Rp Nominal lain....">
+
+                <button type="button" class="submit-btn mt-3" id="btnLanjutkan" onclick="lanjutDonasi()">Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MODAL 2: DATA DONATUR + METODE BAYAR ============ -->
+<div class="modal fade" id="modalDonatur" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-success" id="donaturModalTitle">Donasi untuk ...</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body px-4 pb-4">
+                <hr class="mt-0 mb-3">
+
+                <label class="section-label">DATA DONATUR</label>
+                <input type="text" class="field-input" id="inputNama" placeholder="Nama lengkap kamu *">
+                <input type="email" class="field-input" id="inputEmail" placeholder="email@kamu.com*">
+                <input type="tel" class="field-input" id="inputHp" placeholder="08XXXXXXXXX">
+
+                <div class="checkbox-row">
+                    <input type="checkbox" id="inputAnonim">
+                    <label for="inputAnonim">Tampil sebagai Anonim</label>
+                </div>
+
+                <label class="section-label">METODE PEMBAYARAN</label>
+                <div class="mb-1 text-muted" style="font-size:.78rem; font-weight:700;">E-WALLET</div>
+                <div class="pay-grid" id="ewalletGrid">
+                    <button type="button" class="pay-btn" data-pay="GoPay">GoPay</button>
+                    <button type="button" class="pay-btn" data-pay="OVO">OVO</button>
+                    <button type="button" class="pay-btn" data-pay="DANA">DANA</button>
+                </div>
+                <div class="mb-1 text-muted" style="font-size:.78rem; font-weight:700;">TRANSFER BANK</div>
+                <div class="pay-grid" id="bankGrid">
+                    <button type="button" class="pay-btn" data-pay="Bank BRI">Bank BRI</button>
+                    <button type="button" class="pay-btn" data-pay="BCA">BCA</button>
+                    <button type="button" class="pay-btn" data-pay="Mandiri">Mandiri</button>
+                </div>
+                <div class="pay-grid" id="qrisGrid">
+                    <button type="button" class="pay-btn wide" data-pay="QRIS">QRIS - Semua bank & e-wallet</button>
+                </div>
+
+                <button type="button" class="submit-btn mt-3" id="btnKonfirmasi" onclick="konfirmasiDonasi()" disabled>Konfirmasi Donasi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MODAL 3: INSTRUKSI PEMBAYARAN DONASI (SELESAI) ============ -->
+<div class="modal fade" id="donasiSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 p-3">
+            <div class="modal-header border-0 pb-0">
+                <h6 class="modal-title fw-bold text-success" id="suksesModalTitle" style="color: #20623E !important;">
+                    Donasi: ...
+                </h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body text-center pt-3">
+                <div class="mb-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-warning-subtle text-warning-emphasis rounded-circle mb-2" style="width: 60px; height: 60px;">
+                        <i class="bi bi-clock-history fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1 text-dark" id="suksesNama">Instruksi Pembayaran</h5>
+                    <p class="text-secondary small mb-2">Selesaikan pembayaran sebelum batas waktu berakhir:</p>
+                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 rounded-pill fw-bold">
+                        <i class="bi bi-hourglass-split me-1"></i> 23 Jam 59 Menit
+                    </span>
+                </div>
+
+                <div class="p-3 bg-light rounded-4 border mb-3 text-start">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <span class="small text-secondary fw-semibold">Metode Pembayaran</span>
+                        <span class="fw-bold text-dark"><i class="bi bi-bank me-1"></i> <span id="suksesMetode">BCA (a.n Nafas Bumi)</span></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="small text-secondary d-block mb-1">Kode Pembayaran / Virtual Account</span>
+                        <div class="d-flex justify-content-between align-items-center bg-white p-2 px-3 rounded-3 border">
+                            <span class="fw-bold fs-5 text-dark" id="numKodeBayar">62488968367408</span>
+                            <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="copyText('numKodeBayar')">
+                                <i class="bi bi-copy me-1"></i> Salin
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="small text-secondary d-block mb-1">Total Nominal Donasi</span>
+                        <div class="d-flex justify-content-between align-items-center bg-white p-2 px-3 rounded-3 border">
+                            <span class="fw-bold fs-5 text-success" style="color: #20623E !important;" id="numNominal">Rp 250.000</span>
+                            <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="copyText('numNominal')">
+                                <i class="bi bi-copy me-1"></i> Salin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="small text-secondary mb-4" id="instruksiBayar" style="font-size: 0.82rem;">
+                    <i class="bi bi-info-circle me-1"></i> Bukti pembayaran dan invoice akan otomatis diterbitkan di dashboard akun setelah transfer terverifikasi.
+                </p>
+
+                <div class="d-grid gap-2">
+                    <a href="dashboard_user.html" class="btn btn-success py-2 rounded-pill fw-semibold" style="background-color: #20623E; border-color: #20623E;">
+                        Cek Status di Dashboard Saya <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                    <button type="button" class="btn btn-light py-2 rounded-pill fw-semibold text-secondary" data-bs-dismiss="modal">
+                        Kembali
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================================== SECTION: FOOTER NAFAS BUMI ==================================== -->
+<footer style="background-color: #20623E;" class="text-white pt-5 pb-4">
+    <div class="container">
+
+        <!-- Bagian Atas: Call to Action (CTA) Tengah -->
+        <div class="text-center mb-5">
+            <h2 class="fw-normal mb-3" style="font-size: 1.8rem; font-family: 'Poppins', sans-serif;">Ayo jadi
+                bagian
+                dari komunitas yang peduli!</h2>
+            <a href="#" class="btn btn-outline-light px-5 py-2 btn-footer-join" data-bs-toggle="modal"
+                data-bs-target="#modal-register">
+                Gabung Komunitas
+            </a>
+        </div>
+
+        <div class="my-5"></div>
+
+        <!-- Bagian Bawah: Grid Informasi -->
+        <div class="row gy-4 align-items-start">
+
+            <!-- Kolom 1: Logo & Deskripsi -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="d-flex align-items-center mb-3 d-inline-block">
+                    <img src="assets/img/logofooter.png" width="120" height="45" alt="Logo Nafas Bumi"
+                        style="object-fit: contain; display: block;">
+                </div>
+                <p class="small mb-0 pe-lg-4"
+                    style="line-height: 1.8; font-size: 0.88rem; color: rgba(255,255,255,0.7) !important;">
+                    Platform bagi anak muda untuk belajar, bergerak, dan peduli terhadap lingkungan.
+                </p>
+            </div>
+
+            <!-- Kolom 2: Menu Navigasi -->
+            <div class="col-6 col-md-3 col-lg-2">
+                <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Menu</h6>
+                <ul class="list-unstyled d-flex flex-column gap-2 small">
+                    <li><a href="index.html" class="text-decoration-none footer-custom-link">Beranda</a></li>
+                    <li><a href="edukasi.html" class="text-decoration-none footer-custom-link">Edukasi</a></li>
+                    <li><a href="program.html" class="text-decoration-none footer-custom-link">Program</a></li>
+                    <li><a href="komunitas.html" class="text-decoration-none footer-custom-link">Komunitas</a></li>
+                </ul>
+            </div>
+
+            <!-- Kolom 3: Bantuan -->
+            <div class="col-6 col-md-3 col-lg-2">
+                <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Bantuan</h6>
+                <ul class="list-unstyled d-flex flex-column gap-2 small">
+                    <li><a href="#" class="text-decoration-none footer-custom-link">FAQ</a></li>
+                    <li><a href="#" class="text-decoration-none footer-custom-link">Kontak</a></li>
+                    <li><a href="#" class="text-decoration-none footer-custom-link">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+
+            <!-- Kolom 4: Sosial Media -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Sosial Media</h6>
+                <div class="d-flex align-items-center gap-3 fs-3 pt-1 flex-wrap">
+                    <a href="#" class="footer-social-icon" aria-label="Instagram"><i
+                            class="bi bi-instagram"></i></a>
+                    <a href="#" class="footer-social-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    <a href="#" class="footer-social-icon" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    <a href="#" class="footer-social-icon" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hak Cipta -->
+        <div class="mt-5 pt-3 border-top border-white border-opacity-10">
+            <p class="small mb-0 text-center" style="font-size: 0.82rem; color: rgba(255,255,255,0.5) !important;">
+                &copy; 2026 Nafas Bumi. Semua hak dilindungi.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+<!-- Modal Daftar Relawan -->
+<div class="modal fade" id="modal-register">
+    <div class="modal-dialog">
+        <form class="modal-content modal-relawan" id="form-register">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Daftar Jadi Relawan</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" title="Tutup"></button>
+            </div>
+            <div class="modal-body">
+
+                <label>Nama Lengkap</label>
+                <input type="text" class="form-control mb-3" placeholder="Masukan nama lengkap" required>
+
+                <label>Email</label>
+                <input type="email" class="form-control mb-3" placeholder="Masukkan email" required>
+
+                <label>No. WhatsApp</label>
+                <input type="text" class="form-control mb-3" placeholder="08xxxxxxxxxxxx" required>
+
+                <div class="row mb-3">
+                    <div class="col-7">
+                        <label>Kota/Provinsi</label>
+                        <input type="text" class="form-control" placeholder="Masukkan nama provinsi" required>
+                    </div>
+                    <div class="col-5">
+                        <label>Usia</label>
+                        <input type="number" class="form-control" placeholder="Masukkan usia" required>
+                    </div>
+                </div>
+
+                <label>Pilih Program Relawan</label>
+                <select class="form-select mb-3" required>
+                    <option value="" selected disabled>Pilih program yang diminati</option>
+                    <option value="mitigasi-bencana">Mitigasi Banjir</option>
+                    <option value="rehabilitasi-hutan-mangrove">Rehabilitasi Hutan Mangrove</option>
+                    <option value="bersih-sungai">Bersih Sungai</option>
+                    <option value="gerakan-tanam-bibit">Gerakan Tanam Bibit</option>
+                    <option value="bersih-pantai">Bersih Pantai</option>
+                    <option value="edukasi-sekolah">Edukasi Sekolah</option>
+                </select>
+
+                <label>Motivasi</label>
+                <textarea class="form-control mb-3" rows="3"
+                    placeholder="Kenapa kamu ingin jadi relawan Nafas Bumi?" required></textarea>
+
+                <label class="d-block mb-2">Pengalaman Relawan</label>
+                <div class="d-flex gap-2 mb-3" id="pengalaman-group">
+                    <button type="button" class="pengalaman-btn flex-fill" data-value="belum-pernah">Belum
+                        Pernah</button>
+                    <button type="button" class="pengalaman-btn flex-fill" data-value="pernah-1-2x">Pernah
+                        1-2x</button>
+                    <button type="button" class="pengalaman-btn flex-fill"
+                        data-value="berpengalaman">Berpengalaman</button>
+                </div>
+                <input type="hidden" name="pengalaman" id="pengalaman-value" required>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="setujuRelawan" required>
+                    <label class="form-check-label" for="setujuRelawan">
+                        Saya menyetujui syarat &amp; ketentuan relawan NafasBumi.
+                        Data saya aman dan hanya digunakan untuk koordinasi program.
+                    </label>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-batal-relawan rounded-2" data-bs-dismiss="modal">Batal</button>
+                <input type="submit" class="btn btn-daftar-relawan rounded-2" value="Daftar">
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Sukses Relawan -->
+<div class="modal fade" id="modal-success">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header text-white" style="background-color:#20623E;">
+                <h1 class="modal-title fs-5">Pendaftaran Berhasil!</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" title="Tutup"></button>
+            </div>
+            <div class="modal-body text-center px-4 pb-4">
+                <div class="modal-check-circle mx-auto mb-3" style="background:#20623E;">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+                <h4 class="fw-bold mb-4" style="color:#000000;">Selamat!</h4>
+                <p class="text-muted mb-4">Pendaftaranmu berhasil dikirim. Kami akan menghubungimu melalui email
+                    atau WhatsApp untuk informasi lebih lanjut</p>
+                <button type="button" class="btn btn-hijau-outline w-100 mb-2 rounded-2"
+                    data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS & JavaScript Khusus Halaman Detail Program -->
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        padding-top: 40px;
+    }
+    /* Styling Tombol Floating Back */
+    .btn-back-floating {
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+        transition: transform 0.2s ease, opacity 0.2s ease;
+        opacity: 0.9;
+    }
+    .btn-back-floating:hover {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+    /* Styling Tombol Carousel Next */
+    .btn-carousel-next {
+        width: 44px;
+        height: 44px;
+        background-color: rgba(255, 255, 255, 0.85);
+        transition: all 0.2s ease;
+    }
+    .btn-carousel-next:hover {
+        background-color: #ffffff;
+        transform: translateY(-50%) scale(1.05) !important;
+    }
+    /* Styling Dots Carousel */
+    .dot-item {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.5);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .dot-item.active {
+        width: 22px;
+        border-radius: 100px;
+        background-color: #ffffff;
+    }
+    /* Styling Teks Artikel */
+    .program-content p {
+        text-align: justify;
+    }
+    /* Hover State Tombol Donasi */
+    .btn-donasi-submit {
+        transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+    .btn-donasi-submit:hover {
+        background-color: #184a2f !important;
+        border-color: #184a2f !important;
+    }
+    .btn-donasi-submit:active {
+        transform: scale(0.99);
+    }
+    /* Badge Pill Title */
+    .badge-pill-title {
+        background: #e9f5ee;
+        color: #20623E;
+        font-weight: 700;
+        font-size: .85rem;
+        padding: 8px 16px;
+        border-radius: 100px;
+    }
+    .nominal-btn, .pay-btn {
+        width: 100%;
+        border: 1.5px solid #dfe7e0;
+        border-radius: 100px;
+        background: #f4f7f3;
+        color: #23482f;
+        font-weight: 700;
+        padding: 10px 12px;
+        cursor: pointer;
+        transition: all .2s ease;
+    }
+    .nominal-btn.selected, .pay-btn.selected {
+        background: #20623E;
+        color: #fff;
+        border-color: #20623E;
+    }
+    .pay-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+    .pay-btn.wide {
+        grid-column: 1 / -1;
+    }
+    .field-input {
+        width: 100%;
+        border: 1.5px solid #d7e0da;
+        border-radius: 100px;
+        padding: 10px 16px;
+        font-size: .94rem;
+        margin-bottom: 10px;
+    }
+    .field-input:focus {
+        outline: none;
+        border-color: #20623E;
+        box-shadow: 0 0 0 2px rgba(32, 98, 62, .1);
+    }
+    .section-label {
+        font-size: .78rem;
+        font-weight: 700;
+        color: #66756a;
+        letter-spacing: .04em;
+        display: block;
+        margin: 14px 0 8px;
+    }
+    .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 6px 0 16px;
+        font-size: .9rem;
+        color: #33463d;
+    }
+    .submit-btn {
+        width: 100%;
+        border: none;
+        border-radius: 100px;
+        padding: 14px;
+        font-weight: 700;
+        color: #fff;
+        background: #20623E;
+        cursor: pointer;
+    }
+    .submit-btn:hover {
+        background: #184a2f;
+    }
+    .submit-btn:disabled {
+        background: #e9ecef;
+        color: #adb5bd;
+        cursor: not-allowed;
+    }
+    .footer-custom-link {
+        color: rgba(255,255,255,0.7) !important;
+        transition: color 0.2s ease;
+    }
+    .footer-custom-link:hover {
+        color: #fff !important;
+    }
+    .footer-social-icon {
+        color: rgba(255,255,255,0.7) !important;
+        transition: color 0.2s ease;
+    }
+    .footer-social-icon:hover {
+        color: #fff !important;
+    }
+    .btn-footer-join {
+        border-color: #fff;
+        color: #fff;
+    }
+    .btn-footer-join:hover {
+        background: #fff;
+        color: #20623E;
+    }
+    .modal-relawan .modal-content {
+        border-radius: 1.25rem;
+        border: none;
+    }
+    .modal-relawan .modal-header {
+        background-color: #ffffff !important;
+        color: #000 !important;
+        border-bottom: none;
+        padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+    }
+    .modal-relawan .modal-header h1 {
+        color: #1a1a1a;
+        font-weight: 700;
+    }
+    .modal-relawan .modal-body {
+        padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+    }
+    .modal-relawan label {
+        color: #20623E;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+    }
+    .modal-relawan .form-control,
+    .modal-relawan .form-select {
+        border-radius: 0.9rem;
+        border: 1px solid #D9DDD8;
+        padding: 0.7rem 1rem;
+    }
+    .modal-relawan .form-control:focus,
+    .modal-relawan .form-select:focus {
+        border-color: #20623E;
+        box-shadow: 0 0 0 0.2rem rgba(32, 98, 62, 0.15);
+    }
+    .pengalaman-btn {
+        border: 1px solid #D9DDD8;
+        border-radius: 0.9rem;
+        background-color: #fff;
+        color: #333;
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        transition: all .15s ease-in-out;
+    }
+    .pengalaman-btn:hover {
+        border-color: #20623E;
+    }
+    .pengalaman-btn.active {
+        background-color: #20623E;
+        border-color: #20623E;
+        color: #fff;
+    }
+    .modal-relawan .form-check-label {
+        font-size: 0.85rem;
+        color: #555;
+    }
+    .modal-relawan .modal-footer {
+        border-top: none;
+        padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+    }
+    .modal-relawan .btn-batal-relawan {
+        background-color: #B33A3A;
+        border-color: #B33A3A;
+        color: #fff;
+        flex: 1;
+    }
+    .modal-relawan .btn-daftar-relawan {
+        background-color: #20623E;
+        border-color: #20623E;
+        color: #fff;
+        flex: 1;
+    }
+    .modal-check-circle {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: #20623E;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin: 0 auto 20px;
+    }
+    .btn-hijau-outline {
+        color: #ffffff;
+        background-color: #20623E;
+        border: 1px solid #20623E;
+        transition: color .12s ease-in-out, background-color .12s ease-in-out, box-shadow .12s ease-in-out, border-color .12s ease-in-out, transform .06s ease;
+    }
+    .btn-hijau-outline:hover,
+    .btn-hijau-outline:focus {
+        color: #ffffff;
+        background-color: #184a2f;
+        border-color: #13331f;
+        box-shadow: 0 0 0 0.2rem rgba(32, 98, 62, 0.22);
+    }
+    #modal-register .modal-dialog {
+        margin-top: 100px;
+        margin-bottom: 40px;
+    }
+    @media (max-width: 576px) {
+        .style-program-title {
+            font-size: 1.35rem !important;
+        }
+        .program-hero-wrapper {
+            max-height: 280px !important;
+        }
+        .program-hero-wrapper img {
+            height: 280px !important;
+        }
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // ============ INTERAKSI CAROUSEL ============
+    const programImages = [
+        'assets/img/kampanye2.jpg',
+        'assets/img/kampanye3.jpg',
+        'assets/img/kampanye4.jpg',
+        'assets/img/kampanye1.jpg'
+    ];
+    let currentImgIdx = 0;
+
+    function nextProgramImage() {
+        currentImgIdx = (currentImgIdx + 1) % programImages.length;
+        const imgEl = document.getElementById('programMainImg');
+        if (imgEl) {
+            imgEl.src = programImages[currentImgIdx];
+        }
+        const dots = document.querySelectorAll('#carouselDots .dot-item');
+        dots.forEach((dot, index) => {
+            if (index === currentImgIdx) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+
+    // ============ DATA PROGRAM ============
+    const programData = {
+        'mangrove-pesisir': {
+            id: 'mangrove-pesisir',
+            title: 'Rehabilitasi Hutan Mangrove Pesisir',
+            location: 'Jakarta, Jabar, & Banten',
+            date: 'Feb - Mei 2026',
+            pct: 60,
+            progressLabel: 'Rp 600.000.000 dari Rp 1.000.000.000',
+            images: ['assets/img/kampanye2.jpg', 'assets/img/kampanye2-2.jpg', 'assets/img/kampanye2-3.jpg'],
+            desc: `<p>Program rehabilitasi hutan mangrove di pesisir utara Jawa untuk mencegah abrasi dan menjaga keanekaragaman hayati. Melibatkan masyarakat setempat dalam penanaman dan perawatan bibit mangrove.</p>`
+        }
+    };
+
+    // ============ STATE ============
+    let donasiState = { programId: null, nominal: 0, metode: null };
+    const modalNominal = new bootstrap.Modal(document.getElementById('modalNominal'));
+    const modalDonatur = new bootstrap.Modal(document.getElementById('modalDonatur'));
+    const modalSukses = new bootstrap.Modal(document.getElementById('donasiSuccessModal'));
+
+    // ============ FUNGSI DONASI ============
+    function bukaDonasi(programId) {
+        const data = programData[programId];
+        if (!data) {
+            alert('Data program tidak ditemukan!');
+            return;
+        }
+        donasiState = { programId, nominal: 0, metode: null };
+
+        document.getElementById('nominalModalTitle').textContent = `Donasi untuk ${data.title}`;
+        document.getElementById('nominalBadgeTitle').textContent = `Donasi untuk ${data.title}`;
+        document.querySelectorAll('#nominalGrid .nominal-btn').forEach(b => b.classList.remove('selected'));
+        document.getElementById('nominalLain').value = '';
+        document.getElementById('btnLanjutkan').disabled = false;
+
+        modalNominal.show();
+    }
+
+    document.querySelectorAll('#nominalGrid .nominal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#nominalGrid .nominal-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            const val = btn.dataset.nominal;
+            if (val === 'lainnya') {
+                donasiState.nominal = 0;
+                document.getElementById('nominalLain').focus();
+            } else {
+                donasiState.nominal = parseInt(val);
+                document.getElementById('nominalLain').value = '';
+            }
+        });
+    });
+
+    document.getElementById('nominalLain').addEventListener('input', function () {
+        if (this.value) {
+            document.querySelectorAll('#nominalGrid .nominal-btn').forEach(b => b.classList.remove('selected'));
+            document.querySelector('[data-nominal="lainnya"]').classList.add('selected');
+            donasiState.nominal = parseInt(this.value) || 0;
+        }
+    });
+
+    function lanjutDonasi() {
+        if (!donasiState.nominal || donasiState.nominal <= 0) {
+            alert('Silakan pilih atau isi nominal donasi terlebih dahulu.');
+            return;
+        }
+        const data = programData[donasiState.programId];
+        document.getElementById('donaturModalTitle').textContent = `Donasi untuk ${data.title}`;
+        document.getElementById('inputNama').value = '';
+        document.getElementById('inputEmail').value = '';
+        document.getElementById('inputHp').value = '';
+        document.getElementById('inputAnonim').checked = false;
+        document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('selected'));
+        donasiState.metode = null;
+        checkFormValid();
+
+        modalNominal.hide();
+        modalDonatur.show();
+    }
+
+    document.querySelectorAll('.pay-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            donasiState.metode = btn.dataset.pay;
+            checkFormValid();
+        });
+    });
+
+    ['inputNama', 'inputEmail'].forEach(id => {
+        document.getElementById(id).addEventListener('input', checkFormValid);
+    });
+
+    function checkFormValid() {
+        const nama = document.getElementById('inputNama').value.trim();
+        const email = document.getElementById('inputEmail').value.trim();
+        document.getElementById('btnKonfirmasi').disabled = !(nama && email && donasiState.metode);
+    }
+
+    function konfirmasiDonasi() {
+        const nama = document.getElementById('inputAnonim').checked ? 'Teman Bumi' : document.getElementById('inputNama').value.trim();
+        const data = programData[donasiState.programId];
+        const kode = Array.from({ length: 14 }, () => Math.floor(Math.random() * 10)).join('');
+
+        document.getElementById('suksesModalTitle').textContent = `Donasi: ${data.title}`;
+        document.getElementById('suksesNama').textContent = `Instruksi Pembayaran (${nama})`;
+        document.getElementById('suksesMetode').textContent = `${donasiState.metode} (a.n Nafas Bumi)`;
+        document.getElementById('numKodeBayar').textContent = kode;
+        document.getElementById('numNominal').textContent = `Rp ${donasiState.nominal.toLocaleString('id-ID')}`;
+
+        let instruksi = '';
+        if (['GoPay', 'OVO', 'DANA'].includes(donasiState.metode)) {
+            instruksi = `<i class="bi bi-info-circle me-1"></i> Buka aplikasi ${donasiState.metode} dan selesaikan pembayaran sebesar Rp${donasiState.nominal.toLocaleString('id-ID')} menggunakan kode VA di atas. Bukti pembayaran akan terbit otomatis di dashboard.`;
+        } else if (donasiState.metode === 'QRIS') {
+            instruksi = `<i class="bi bi-info-circle me-1"></i> Scan kode QRIS dari aplikasi bank/e-wallet pilihanmu. Invoice otomatis diterbitkan setelah transfer selesai.`;
+        } else {
+            instruksi = `<i class="bi bi-info-circle me-1"></i> Lakukan transfer ke rekening ${donasiState.metode} dengan nominal presisi Rp${donasiState.nominal.toLocaleString('id-ID')}. Bukti transaksi tercatat otomatis di dashboard.`;
+        }
+        document.getElementById('instruksiBayar').innerHTML = instruksi;
+
+        modalDonatur.hide();
+        modalSukses.show();
+    }
+
+    // ============ FUNGSI COPY TEXT ============
+    function copyText(elementId) {
+        const text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Teks berhasil disalin: ' + text);
+        }).catch(() => {
+            alert('Teks berhasil disalin: ' + text);
+        });
+    }
+
+    // ============ MODAL RELAWAN ============
+    document.addEventListener('DOMContentLoaded', function () {
+        var formRegister = document.getElementById('form-register');
+        var registerModalEl = document.getElementById('modal-register');
+        var successModalEl = document.getElementById('modal-success');
+        var registerModal = bootstrap.Modal.getOrCreateInstance(registerModalEl);
+        var successModal = bootstrap.Modal.getOrCreateInstance(successModalEl);
+
+        if (formRegister) {
+            formRegister.addEventListener('submit', function (e) {
+                e.preventDefault();
+                registerModal.hide();
+                registerModalEl.addEventListener('hidden.bs.modal', function onHidden() {
+                    successModal.show();
+                    registerModalEl.removeEventListener('hidden.bs.modal', onHidden);
+                    formRegister.reset();
+                });
+            });
+        }
+
+        var pengalamanBtns = document.querySelectorAll('.pengalaman-btn');
+        var pengalamanValue = document.getElementById('pengalaman-value');
+        pengalamanBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                pengalamanBtns.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                pengalamanValue.value = btn.getAttribute('data-value');
+            });
+        });
+    });
+</script>
+
+</body>
+
+</html>

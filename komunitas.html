@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Komunitas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-komunitas.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+    <div class="container-fluid mt-1">
+        <nav class="navbar navbar-expand-lg px-0 navbar-fixed">
+            <a class="navbar-brand" href="index.html" style="margin-left: 6rem;">
+                <img src="assets/img/logo.jpg" width="120" height="45" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavLapor"
+                aria-controls="navbarNavLapor" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center order-lg-2" id="navbarNavLapor">
+                <div class="navbar-nav nav-menu">
+                    <a href="index.html" class="nav-link">Beranda</a>
+                    <a href="edukasi.html" class="nav-link">Edukasi</a>
+                    <a href="program.html" class="nav-link">Program</a>
+                    <a href="komunitas.html" class="nav-link active">Komunitas</a>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 nav-actions order-lg-3 ms-lg-3">
+                <a href="#" class="nav-link notification-link" aria-label="Notifikasi">
+                    <i class="bi bi-bell"></i>
+                </a>
+                <a href="dashboard user.html" class="nav-link profile-link d-flex align-items-center gap-2"
+                    aria-label="Profil akun" style="margin-right: 6rem;" id="profileLink" aria-haspopup="true"
+                    aria-expanded="false">
+                    <i class="bi bi-person-circle"></i>
+                </a>
+                <div class="profile-popup" id="profilePopup" role="menu" aria-hidden="true">
+                    <a href="login.html" class="popup-btn" role="menuitem">Masuk</a>
+                    <a href="daftar.html" class="popup-btn" role="menuitem">Daftar</a>
+                </div>
+            </div>
+        </nav>
+        <hr />
+    </div>
+
+    <div class="container mt-4 style= padding: 100px;">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-6">
+                <h1>Komunitas Nafas Bumi</h1>
+                <p>Bergabunglah dengan komunitas kami untuk berkontribusi dalam menjaga lingkungan dan
+                    menciptakan perubahan positif bagi bumi kita.</p>
+                <a class="btn btn-lg fw-medium py-2 rounded-2 shadow"
+                    style="background-color:#20623E; border-color:#20623E; color:#fff;" href="#" id="gabung sekarang"
+                    data-bs-toggle="modal" data-bs-target="#modal-register">Gabung Sekarang</a>
+
+            </div>
+            <div class="col-12 col-lg-6 mt-4 mt-lg-0 d-flex align-items-center justify-content-center">
+                <img src="assets/img/komunitas.jpg" class="img-fluid rounded-4" style="width: 6000px; height: auto;">
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= BERTEMU BERGERAK BERDAMPAK ================= -->
+    <section class="section-bertemu">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4" style="color:#20623E;">
+                Bertemu, Bergerak, Berdampak Bersama
+            </h2>
+            <p class="mx-auto text-muted" style="max-width:800px; line-height:1.8;">
+                Perubahan besar selalu dimulai dari langkah-langkah kecil yang dilakukan
+                bersama-sama. Di Komunitas Nafas Bumi, bukan sekadar mengumpulkan orang,
+                melainkan membangun sebuah keluarga baru yang disatukan oleh satu kepedulian.
+                Ini adalah tempat di mana energi kreatif remaja, semangat membara mahasiswa,
+                dan kearifan masyarakat lokal melebur menjadi aksi nyata. Saling menginspirasi,
+                saling mengedukasi, dan turun langsung ke lapangan.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= MENGAPA HARUS BERGABUNG ================= -->
+    <section class="container py-5">
+        <h2 class="text-center fw-bold mb-5" style="color:#20623E;">
+            Mengapa Kamu Harus Bergabung?
+        </h2>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Card 1 -->
+            <div class="col-md-4">
+                <div class="card card-alasan h-100 text-center shadow-sm rounded-4 p-4">
+                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                        style="width:60px; height:60px; border-radius:50%; background:#E3EAE1;">
+                        <i class="bi bi-flower1" style="font-size:1.6rem; color:#20623E;"></i>
+                    </div>
+                    <h5 class="fw-bold" style="color:#20623E;">Ruang Bertumbuh &amp; Belajar</h5>
+                    <p class="text-muted small mb-0">
+                        Dapatkan pengalaman berharga dalam berorganisasi, mengasah soft
+                        skills, memahami manajemen program lingkungan, serta mengasah
+                        kepekaan sosial.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4">
+                <div class="card card-alasan h-100 text-center shadow-sm rounded-4 p-4">
+                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                        style="width:60px; height:60px; border-radius:50%; background:#E3EAE1;">
+                        <i class="bi bi-people" style="font-size:1.6rem; color:#20623E;"></i>
+                    </div>
+                    <h5 class="fw-bold" style="color:#20623E;">Perluas Jaringan &amp; Relasi</h5>
+                    <p class="text-muted small mb-0">
+                        Temukan teman-teman baru dari berbagai latar belakang, sesama
+                        pelajar, mahasiswa, hingga tokoh masyarakat yang memiliki visi
+                        lingkungan yang sama.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-4">
+                <div class="card card-alasan h-100 text-center shadow-sm rounded-4 p-4">
+                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                        style="width:60px; height:60px; border-radius:50%; background:#E3EAE1;">
+                        <i class="bi bi-bullseye" style="font-size:1.6rem; color:#20623E;"></i>
+                    </div>
+                    <h5 class="fw-bold" style="color:#20623E;">Aksi Nyata, Bukan Sekadar Wacana</h5>
+                    <p class="text-muted small mb-0">
+                        Kamu tidak hanya berdiskusi di balik layar, tetapi ikut terjun
+                        langsung membersihkan wilayah, menanam pohon, dan berinteraksi
+                        langsung dengan masyarakat di garis depan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2>Testimoni Anggota</h2>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 g-4 mt-2">
+            <div class="col">
+                <div class="card h-100 testi-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="testi-avatar"><i class="bi bi-person-fill"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h6 class="mb-0 testi-name">Clara Putri</h6>
+                                    <span class="bintang">★★★★★</span>
+                                </div>
+                                <p class="testi-lokasi mb-0"><i class="bi bi-geo-alt-fill"></i> Jakarta Selatan</p>
+                                <p class="testi-text">"Ikut Nafas Bumi buat aku sadar bahwa aksi kecil sekalipun
+                                    bisa berdampak besar. Senang bisa berkontribusi nyata untuk lingkungan!"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 testi-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="testi-avatar"><i class="bi bi-person-fill"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h6 class="mb-0 testi-name">Ahmad Elvaro</h6>
+                                    <span class="bintang">★★★★☆</span>
+                                </div>
+                                <p class="testi-lokasi mb-0"><i class="bi bi-geo-alt-fill"></i> Jawa Barat</p>
+                                <p class="testi-text">"Awalnya cuma penasaran, tapi setelah ikut kegiatan tanam
+                                    pohon bareng komunitas ini, aku jadi makin semangat jaga alam."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 testi-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="testi-avatar"><i class="bi bi-person-fill"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h6 class="mb-0 testi-name">Deni Saputra</h6>
+                                    <span class="bintang">★★★★☆</span>
+                                </div>
+                                <p class="testi-lokasi mb-0"><i class="bi bi-geo-alt-fill"></i> Surabaya</p>
+                                <p class="testi-text">"Di sini aku nemuin teman-teman yang punya visi sama. Bareng
+                                    Nafas Bumi, peduli lingkungan jadi lebih menyenangkan."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 testi-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="testi-avatar"><i class="bi bi-person-fill"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h6 class="mb-0 testi-name">Dinda Elsari</h6>
+                                    <span class="bintang">★★★★★</span>
+                                </div>
+                                <p class="testi-lokasi mb-0"><i class="bi bi-geo-alt-fill"></i> Yogyakarta</p>
+                                <p class="testi-text">"Nafas Bumi ngajarin aku bahwa kepedulian itu harus
+                                    diwujudkan, bukan cuma dirasakan. Yuk gabung!"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Daftar Relawan -->
+        <div class="modal fade" id="modal-register">
+            <div class="modal-dialog">
+                <form class="modal-content modal-relawan" id="form-register">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">Daftar Jadi Relawan</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" title="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <label>Nama Lengkap</label>
+                        <input type="text" class="form-control mb-3" id="inputNamaRelawan" placeholder="Masukan nama lengkap" required>
+
+                        <label>Email</label>
+                        <input type="email" class="form-control mb-3" id="inputEmailRelawan" placeholder="Masukkan email" required>
+
+                        <label>No. WhatsApp</label>
+                        <input type="text" class="form-control mb-3" id="inputWaRelawan" placeholder="08xxxxxxxxxxxx" required>
+
+                        <div class="row mb-3">
+                            <div class="col-7">
+                                <label>Kota/Provinsi</label>
+                                <input type="text" class="form-control" id="inputKotaRelawan" placeholder="Masukkan nama provinsi" required>
+                            </div>
+                            <div class="col-5">
+                                <label>Usia</label>
+                                <input type="number" class="form-control" id="inputUsiaRelawan" placeholder="Masukkan usia" required>
+                            </div>
+                        </div>
+
+                        <label>Pilih Program Relawan</label>
+                        <select class="form-select mb-3" id="inputProgramRelawan" required>
+                            <option value="" selected disabled>Pilih program yang diminati</option>
+                            <option value="Mitigasi Banjir">Mitigasi Banjir</option>
+                            <option value="Rehabilitasi Hutan Mangrove">Rehabilitasi Hutan Mangrove</option>
+                            <option value="Bersih Sungai">Bersih Sungai</option>
+                            <option value="Gerakan Tanam Bibit">Gerakan Tanam Bibit</option>
+                            <option value="Bersih Pantai Serentak">Bersih Pantai Serentak</option>
+                            <option value="Edukasi Sekolah">Edukasi Sekolah</option>
+                            <option value="Bersih Sampah di Jalan">Bersih Sampah di Jalan</option>
+                        </select>
+
+                        <label>Motivasi</label>
+                        <textarea class="form-control mb-3" rows="3" id="inputMotivasiRelawan"
+                            placeholder="Kenapa kamu ingin jadi relawan Nafas Bumi?" required></textarea>
+
+                        <label class="d-block mb-2">Pengalaman Relawan</label>
+                        <div class="d-flex gap-2 mb-3" id="pengalaman-group">
+                            <button type="button" class="pengalaman-btn flex-fill" data-value="Belum Pernah">Belum
+                                Pernah</button>
+                            <button type="button" class="pengalaman-btn flex-fill" data-value="Pernah 1-2x">Pernah
+                                1-2x</button>
+                            <button type="button" class="pengalaman-btn flex-fill"
+                                data-value="Berpengalaman">Berpengalaman</button>
+                        </div>
+                        <input type="hidden" name="pengalaman" id="pengalaman-value" required>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="setujuRelawan" required>
+                            <label class="form-check-label" for="setujuRelawan">
+                                Saya menyetujui syarat &amp; ketentuan relawan NafasBumi.
+                                Data saya aman dan hanya digunakan untuk koordinasi program.
+                            </label>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-batal-relawan rounded-2"
+                            data-bs-dismiss="modal">Batal</button>
+                        <input type="submit" class="btn btn-daftar-relawan rounded-2" value="Daftar">
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Sukses Pendaftaran Relawan - Style Baru -->
+        <div class="modal fade" id="modal-success" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 p-3">
+                    
+                    <!-- Header Modal -->
+                    <div class="modal-header border-0 pb-0">
+                        <h6 class="modal-title fw-bold text-success" style="color: #20623E !important;">
+                            Pendaftaran Relawan Berhasil
+                        </h6>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body text-center pt-3">
+                        
+                        <!-- Ikon & Ucapan Selamat -->
+                        <div class="mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center text-white rounded-circle mb-2 shadow-sm" style="width: 65px; height: 65px; background-color: #20623E;">
+                                <i class="bi bi-check-lg fs-1"></i>
+                            </div>
+                            <h5 class="fw-bold mb-1 text-dark">Terima Kasih, <span id="suksesNamaRelawan">Teman Bumi</span>!</h5>
+                            <p class="text-secondary small mb-0">Formulir pendaftaran kamu telah resmi kami terima.</p>
+                        </div>
+
+                        <!-- Box Ringkasan & Status Awal -->
+                        <div class="p-3 bg-light rounded-4 border mb-3 text-start">
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                <span class="small text-secondary fw-semibold">Program Pilihan:</span>
+                                <strong class="text-dark small" id="suksesNamaProgram">Bersih Pantai Serentak</strong>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                <span class="small text-secondary fw-semibold">Status Awal:</span>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill small">
+                                    <i class="bi bi-send-check me-1"></i>Tahap 1: Dikirim
+                                </span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small text-secondary fw-semibold">Estimasi Proses:</span>
+                                <span class="small fw-bold text-dark"><i class="bi bi-clock-history me-1 text-warning-emphasis"></i>1-3 Hari Kerja</span>
+                            </div>
+                        </div>
+
+                        <!-- Informasi Lanjutan -->
+                        <p class="small text-secondary mb-4" style="font-size: 0.82rem; line-height: 1.6;">
+                            <i class="bi bi-info-circle text-success me-1"></i> Tim seleksi akan meninjau berkas kamu. Kamu bisa memantau perkembangan alur seleksi 7-tahap secara real-time di dashboard.
+                        </p>
+
+                        <!-- Tombol Navigasi -->
+                        <div class="d-grid gap-2">
+                            <a href="dashboard_user.html" class="btn btn-success py-2 rounded-pill fw-semibold shadow-sm" style="background-color: #20623E; border-color: #20623E;">
+                                Pantau Status Seleksi di Dashboard <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                            <button type="button" class="btn btn-light py-2 rounded-pill fw-semibold text-secondary" data-bs-dismiss="modal">
+                                Kembali
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================================== SECTION: FOOTER NAFAS BUMI ==================================== -->
+    <footer style="background-color: #20623E;" class="text-white pt-5 pb-4">
+        <div class="container">
+
+            <!-- Bagian Atas: Call to Action (CTA) Tengah -->
+            <div class="text-center mb-5">
+                <h2 class="fw-normal mb-3" style="font-size: 1.8rem; font-family: 'Poppins', sans-serif;">Ayo jadi
+                    bagian
+                    dari komunitas yang peduli!</h2>
+                <a href="#" class="btn btn-outline-light px-4" style="border-color:#fff;" data-bs-toggle="modal"
+                    data-bs-target="#modal-register">
+                    Gabung Komunitas
+                </a>
+            </div>
+
+            <div class="my-5"></div>
+
+            <!-- Bagian Bawah: Grid Informasi -->
+            <div class="row gy-4 align-items-start">
+
+                <!-- Kolom 1: Logo & Deskripsi -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="d-flex align-items-center mb-3 d-inline-block">
+                        <img src="assets/img/logofooter.png" width="120" height="45" alt="Logo Nafas Bumi"
+                            style="object-fit: contain; display: block;">
+                    </div>
+                    <p class="small mb-0 pe-lg-4"
+                        style="line-height: 1.8; font-size: 0.88rem; color: rgba(255,255,255,0.7) !important;">
+                        Platform bagi anak muda untuk belajar, bergerak, dan peduli terhadap lingkungan.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Menu Navigasi -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Menu</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html" class="text-decoration-none footer-custom-link">Beranda</a></li>
+                        <li><a href="edukasi.html" class="text-decoration-none footer-custom-link">Edukasi</a></li>
+                        <li><a href="program.html" class="text-decoration-none footer-custom-link">Program</a></li>
+                        <li><a href="komunitas.html" class="text-decoration-none footer-custom-link">Komunitas</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Bantuan -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Bantuan</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="#" class="text-decoration-none footer-custom-link">FAQ</a></li>
+                        <li><a href="#" class="text-decoration-none footer-custom-link">Kontak</a></li>
+                        <li><a href="#" class="text-decoration-none footer-custom-link">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Sosial Media -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Sosial Media</h6>
+                    <div class="d-flex align-items-center gap-3 fs-3 pt-1 flex-wrap">
+                        <a href="#" class="footer-social-icon" aria-label="Instagram"><i
+                                class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hak Cipta -->
+            <div class="mt-5 pt-3 border-top border-white border-opacity-10">
+                <p class="small mb-0 text-center" style="font-size: 0.82rem; color: rgba(255,255,255,0.5) !important;">
+                    &copy; 2026 Nafas Bumi. Semua hak dilindungi.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var formRegister = document.getElementById('form-register');
+            var registerModalEl = document.getElementById('modal-register');
+            var successModalEl = document.getElementById('modal-success');
+            var registerModal = bootstrap.Modal.getOrCreateInstance(registerModalEl);
+            var successModal = bootstrap.Modal.getOrCreateInstance(successModalEl);
+
+            if (formRegister) {
+                formRegister.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Ambil data dari form
+                    var namaRelawan = document.getElementById('inputNamaRelawan').value.trim() || 'Teman Bumi';
+                    var programRelawan = document.getElementById('inputProgramRelawan').value || 'Bersih Pantai Serentak';
+
+                    // Masukkan ke modal sukses
+                    document.getElementById('suksesNamaRelawan').textContent = namaRelawan;
+                    document.getElementById('suksesNamaProgram').textContent = programRelawan;
+
+                    registerModal.hide();
+                    registerModalEl.addEventListener('hidden.bs.modal', function onHidden() {
+                        successModal.show();
+                        registerModalEl.removeEventListener('hidden.bs.modal', onHidden);
+                        formRegister.reset();
+                    });
+                });
+            }
+
+            // Pilihan Pengalaman Relawan (button group)
+            var pengalamanBtns = document.querySelectorAll('.pengalaman-btn');
+            var pengalamanValue = document.getElementById('pengalaman-value');
+            pengalamanBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    pengalamanBtns.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    pengalamanValue.value = btn.getAttribute('data-value');
+                });
+            });
+
+            var btnBagikan = document.getElementById('btn-bagikan');
+            if (btnBagikan) {
+                btnBagikan.addEventListener('click', function () {
+                    if (navigator.share) {
+                        navigator.share({
+                            title: 'Komunitas Nafas Bumi',
+                            text: 'Yuk gabung jadi relawan Nafas Bumi!',
+                            url: window.location.href
+                        }).catch(function () { });
+                    } else {
+                        navigator.clipboard.writeText(window.location.href);
+                        alert('Link berhasil disalin!');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

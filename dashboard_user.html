@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Akun - Nafas Bumi</title>
+
+    <!-- Font Google (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- CSS Internal -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f8faf7;
+            color: #1a1a1a;
+            padding-top: 29px;
+        }
+
+        /* Header Profile Card Clean */
+        .profile-card-header {
+            background: linear-gradient(135deg, #20623E 0%, #15452d 100%);
+            color: #ffffff;
+            border-radius: 20px;
+        }
+
+        .avatar-circle {
+            width: 75px;
+            height: 75px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            font-size: 2.2rem;
+        }
+
+        .badge-status-user {
+            background-color: #e9f5ee;
+            color: #20623E;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
+        /* Stat Cards */
+        .stat-card {
+            background-color: #ffffff;
+            border: 1px solid #eef2f0;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(32, 98, 62, 0.08) !important;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #e9f5ee;
+            color: #20623E;
+            border-radius: 12px;
+            font-size: 1.4rem;
+        }
+
+        /* Label Data Diri */
+        .profile-label-clean {
+            font-size: 0.78rem;
+            color: #757575;
+            font-weight: 600;
+            text-uppercase: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-value-clean {
+            font-size: 0.95rem;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        /* STEPPER TRACKER UTAMA */
+        .tracker-steps {
+            margin: 20px 0;
+        }
+
+        .tracker-line-bg {
+            position: absolute;
+            top: 18px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+
+        .tracker-line-progress {
+            position: absolute;
+            top: 18px;
+            left: 0;
+            height: 4px;
+            background-color: #20623E;
+            z-index: 2;
+            transition: width 0.4s ease;
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+        }
+
+        .step-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: 3px solid #e0e0e0;
+            color: #888888;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin: 0 auto 8px auto;
+            transition: all 0.3s ease;
+        }
+
+        .step-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #888888;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .step-item.completed .step-icon {
+            background-color: #20623E;
+            border-color: #20623E;
+            color: #ffffff;
+        }
+
+        .step-item.completed .step-label {
+            color: #20623E;
+        }
+
+        .step-item.active .step-icon {
+            background-color: #ffffff;
+            border-color: #f59e0b;
+            color: #d97706;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .step-item.active .step-label {
+            color: #d97706;
+            font-weight: 700;
+        }
+
+        /* Tab Navigation Modern */
+        .custom-nav-tabs {
+            border-bottom: 2px solid #eef2f0;
+        }
+
+        .custom-nav-tabs .nav-link {
+            color: #66756a;
+            font-weight: 600;
+            border: none;
+            padding: 14px 24px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .custom-nav-tabs .nav-link.active {
+            color: #20623E;
+            border-bottom-color: #20623E;
+            background: none;
+        }
+
+        /* Activity Cards */
+        .activity-card {
+            background-color: #ffffff;
+            border: 1px solid #eaeaea;
+            border-radius: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .activity-card:hover {
+            border-color: #c9e0d1;
+        }
+
+        /* Footer Utilities */
+        .btn-footer-join {
+            border-radius: 12px;
+            border-color: rgba(255, 255, 255, 0.4);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-footer-join:hover {
+            background-color: #ffffff !important;
+            color: #20623E !important;
+            border-color: #ffffff;
+        }
+
+        .footer-custom-link {
+            color: rgba(255, 255, 255, 0.65) !important;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .footer-custom-link:hover {
+            color: #ffffff !important;
+        }
+
+        .footer-social-icon {
+            color: rgba(255, 255, 255, 0.75) !important;
+            transition: transform 0.2s ease, color 0.2s ease;
+            display: inline-block;
+        }
+
+        .footer-social-icon:hover {
+            color: #ffffff !important;
+            transform: translateY(-3px);
+        }
+
+        /* Print Style */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #invoiceModal *,
+            #sertifikatModal * {
+                visibility: visible;
+            }
+
+            #invoiceModal,
+            #sertifikatModal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* Responsif Layar Kecil */
+        @media (max-width: 768px) {
+            .tracker-steps {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .tracker-line-bg,
+            .tracker-line-progress {
+                display: none;
+            }
+
+            .step-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-align: left !important;
+            }
+
+            .step-icon {
+                margin: 0;
+                flex-shrink: 0;
+            }
+        }
+
+        /* Header nav styles */
+        .nav-link {
+            font-weight: 500;
+        }
+
+        .active-profile {
+            color: #20623E !important;
+        }
+
+        .profile-popup {
+            display: none;
+            position: absolute;
+            right: 6rem;
+            top: 55px;
+            background: #fff;
+            border: 1px solid #eef0ec;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            padding: 10px 0;
+            min-width: 190px;
+            z-index: 20;
+        }
+
+        .profile-popup.show {
+            display: block;
+        }
+
+        .popup-btn {
+            display: block;
+            padding: 8px 22px;
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background .1s;
+        }
+
+        .popup-btn:hover {
+            background: #f2f5f0;
+            color: #20623E;
+        }
+
+        .navbar-fixed {
+            background: #fff;
+        }
+
+        /* Modal Daftar Relawan - Style Baru */
+        .modal-relawan .modal-content {
+            border-radius: 1.25rem;
+            border: none;
+        }
+
+        .modal-relawan .modal-header {
+            background-color: #ffffff !important;
+            color: #000 !important;
+            border-bottom: none;
+            padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+        }
+
+        .modal-relawan .modal-header h1 {
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .modal-relawan .modal-body {
+            padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+        }
+
+        .modal-relawan label {
+            color: #20623E;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .modal-relawan .form-control,
+        .modal-relawan .form-select {
+            border-radius: 0.9rem;
+            border: 1px solid #D9DDD8;
+            padding: 0.7rem 1rem;
+        }
+
+        .modal-relawan .form-control:focus,
+        .modal-relawan .form-select:focus {
+            border-color: #20623E;
+            box-shadow: 0 0 0 0.2rem rgba(32, 98, 62, 0.15);
+        }
+
+        /* Pengalaman Relawan - button pilihan */
+        .pengalaman-btn {
+            border: 1px solid #D9DDD8;
+            border-radius: 0.9rem;
+            background-color: #fff;
+            color: #333;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            transition: all .15s ease-in-out;
+        }
+
+        .pengalaman-btn:hover {
+            border-color: #20623E;
+        }
+
+        .pengalaman-btn.active {
+            background-color: #20623E;
+            border-color: #20623E;
+            color: #fff;
+        }
+
+        .modal-relawan .form-check-label {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .modal-relawan .modal-footer {
+            border-top: none;
+            padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+        }
+
+        .modal-relawan .btn-batal-relawan {
+            background-color: #B33A3A;
+            border-color: #B33A3A;
+            color: #fff;
+            flex: 1;
+        }
+
+        .modal-relawan .btn-daftar-relawan {
+            background-color: #20623E;
+            border-color: #20623E;
+            color: #fff;
+            flex: 1;
+        }
+
+        /* Modal Sukses */
+        .modal-check-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #20623E;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+        }
+
+        .btn-hijau-outline {
+            color: #ffffff;
+            background-color: #20623E;
+            border: 1px solid #20623E;
+            transition: color .12s ease-in-out, background-color .12s ease-in-out, box-shadow .12s ease-in-out, border-color .12s ease-in-out, transform .06s ease;
+        }
+
+        .btn-hijau-outline:hover,
+        .btn-hijau-outline:focus {
+            color: #ffffff;
+            background-color: #184a2f;
+            border-color: #13331f;
+            box-shadow: 0 0 0 0.2rem rgba(32, 98, 62, 0.22);
+        }
+
+        #modal-register .modal-dialog {
+            margin-top: 100px;
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================================== HEADER NAVIGATION ==================================== -->
+    <div class="container-fluid mt-1 position-relative">
+        <nav class="navbar navbar-expand-lg px-0 navbar-fixed">
+            <a class="navbar-brand" href="index.html" style="margin-left: 6rem;">
+                <img src="assets/img/logo.jpg" width="120" height="45" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavLapor"
+                aria-controls="navbarNavLapor" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center order-lg-2" id="navbarNavLapor">
+                <div class="navbar-nav nav-menu">
+                    <a href="index.html" class="nav-link">Beranda</a>
+                    <a href="edukasi.html" class="nav-link">Edukasi</a>
+                    <a href="program.html" class="nav-link">Program</a>
+                    <a href="komunitas.html" class="nav-link">Komunitas</a>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 nav-actions order-lg-3 ms-lg-3">
+                <a href="#" class="nav-link notification-link" aria-label="Notifikasi">
+                    <i class="bi bi-bell"></i>
+                </a>
+                <a href="dashboard_user.html"
+                    class="nav-link profile-link d-flex align-items-center gap-2 active-profile"
+                    aria-label="Profil akun" style="margin-right: 6rem;" id="profileLink" aria-haspopup="true"
+                    aria-expanded="false">
+                    <i class="bi bi-person-circle"></i>
+                </a>
+                <div class="profile-popup" id="profilePopup" role="menu" aria-hidden="true">
+                    <a href="login.html" class="popup-btn" role="menuitem">Masuk</a>
+                    <a href="daftar.html" class="popup-btn" role="menuitem">Daftar</a>
+                </div>
+            </div>
+        </nav>
+        <hr />
+    </div>
+
+    <!-- ==================================== DASHBOARD CONTENT ==================================== -->
+    <div class="container py-5">
+
+        <!-- 1. HEADER PROFIL (MINIMALIS & ELEGAN) -->
+        <div class="profile-card-header p-4 p-md-4 mb-4 shadow-sm">
+            <div
+                class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 text-center text-md-start">
+                <div class="d-flex flex-column flex-md-row align-items-center gap-3">
+                    <div class="avatar-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                        <i class="bi bi-person text-white"></i>
+                    </div>
+                    <div>
+                        <div
+                            class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 mb-1">
+                            <h3 class="fw-bold mb-0">Nafiza Filia</h3>
+                        </div>
+                        <p class="text-white-50 mb-0 small"><i class="bi bi-envelope me-1"></i> hello@example.com &bull;
+                            Bergabung sejak Mei 2026</p>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-light text-success rounded-pill px-4 btn-sm fw-semibold"
+                        data-bs-toggle="modal" data-bs-target="#editProfilModal">
+                        <i class="bi bi-pencil me-1"></i> Edit Data Diri
+                    </button>
+                    <a href="login.html" class="btn btn-outline-light rounded-pill px-4 btn-sm fw-semibold">
+                        <i class="bi bi-box-arrow-right me-1"></i> Keluar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. STATISTIK RINGKAS & DATA DIRI -->
+        <div class="row g-4 mb-5">
+            <div class="col-12 col-md-5 d-flex flex-column gap-3">
+                <div class="stat-card p-4 d-flex align-items-center gap-3 shadow-sm h-100">
+                    <div class="stat-icon d-flex align-items-center justify-content-center flex-shrink-0">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small d-block">Total Donasi yang Disalurkan</span>
+                        <h4 class="fw-bold mb-0 text-dark">Rp 250.000</h4>
+                    </div>
+                </div>
+                <div class="stat-card p-4 d-flex align-items-center gap-3 shadow-sm h-100">
+                    <div class="stat-icon d-flex align-items-center justify-content-center flex-shrink-0">
+                        <i class="bi bi-award"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small d-block">Program Yang Telah Diikuti</span>
+                        <h4 class="fw-bold mb-0 text-dark">2 Program</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-7">
+                <div class="bg-white p-4 rounded-4 border shadow-sm h-100">
+                    <h6 class="fw-bold text-dark mb-3 pb-2 border-bottom"><i
+                            class="bi bi-card-heading text-success me-2"></i>Rincian Data Diri</h6>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <span class="profile-label-clean d-block mb-1">Nomor Telepon</span>
+                            <span class="profile-value-clean">+62 812-3456-7890</span>
+                        </div>
+                        <div class="col-6">
+                            <span class="profile-label-clean d-block mb-1">Jenis Kelamin</span>
+                            <span class="profile-value-clean">Perempuan</span>
+                        </div>
+                        <div class="col-6">
+                            <span class="profile-label-clean d-block mb-1">Tanggal Lahir</span>
+                            <span class="profile-value-clean">12 Mei 2003</span>
+                        </div>
+                        <div class="col-6">
+                            <span class="profile-label-clean d-block mb-1">Kota Domisili</span>
+                            <span class="profile-value-clean">Sleman, DI Yogyakarta</span>
+                        </div>
+                        <div class="col-12 pt-2 border-top">
+                            <span class="profile-label-clean d-block mb-1">Alamat Lengkap</span>
+                            <span class="profile-value-clean text-secondary small">Jl. Candi Sambisari No. 45,
+                                Purwomartani, Kalasan, Sleman, DI Yogyakarta 55571</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3A. STATUS SELEKSI RELAWAN AKTIF -->
+        <div class="bg-white rounded-4 p-4 p-md-5 border shadow-sm mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                <h5 class="fw-bold text-dark mb-0">
+                    <i class="bi bi-people-fill me-2 text-success"></i>Status Pendaftaran Relawan Aktif
+                </h5>
+
+            </div>
+
+            <div class="activity-card p-4 rounded-4 border">
+                <div
+                    class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2 mb-3 pb-3 border-bottom">
+                    <div>
+                        <span class="badge bg-success px-3 py-1 rounded-pill small mb-2">Pendaftaran Diterima</span>
+                        <h5 class="fw-bold mb-1">Bersih Pantai Serentak Nusantara</h5>
+                        <p class="text-secondary small mb-0"><i class="bi bi-calendar3 text-success me-1"></i> Periode
+                            Kegiatan: 15 - 20 Agustus 2026</p>
+                    </div>
+                    <a href="https://wa.me/#" target="_blank"
+                        class="btn btn-success rounded-pill btn-sm px-4 fw-semibold flex-shrink-0"
+                        style="background-color: #20623E; border-color: #20623E;">
+                        <i class="bi bi-whatsapp me-1"></i> Masuk Grup WA Relawan
+                    </a>
+                </div>
+
+                <div class="my-4 px-2">
+                    <div class="tracker-steps d-flex justify-content-between position-relative">
+                        <div class="tracker-line-bg"></div>
+                        <div class="tracker-line-progress" style="width: 100%;"></div>
+
+                        <div class="step-item completed text-center">
+                            <div class="step-icon"><i class="bi bi-check-lg"></i></div>
+                            <span class="step-label">1. Pendaftaran Dikirim</span>
+                        </div>
+                        <div class="step-item completed text-center">
+                            <div class="step-icon"><i class="bi bi-check-lg"></i></div>
+                            <span class="step-label">2. Diproses</span>
+                        </div>
+                        <div class="step-item completed text-center">
+                            <div class="step-icon"><i class="bi bi-check-lg"></i></div>
+                            <span class="step-label">3. Lolos Administrasi</span>
+                        </div>
+                        <div class="step-item completed text-center">
+                            <div class="step-icon"><i class="bi bi-check-lg"></i></div>
+                            <span class="step-label">4. Undangan Wawancara</span>
+                        </div>
+                        <div class="step-item completed text-center">
+                            <div class="step-icon"><i class="bi bi-check-lg"></i></div>
+                            <span class="step-label">5. Seleksi Wawancara</span>
+                        </div>
+                        <div class="step-item completed text-center">
+                            <div class="step-icon"><i class="bi bi-check-lg"></i></div>
+                            <span class="step-label">6. Diterima Relawan</span>
+                        </div>
+                        <div class="step-item completed text-center">
+                            <div class="step-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                            <span class="step-label">7. Penempatan Lokasi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-light rounded-3 border mt-3">
+                    <div class="row align-items-center g-2">
+                        <div class="col-md-8">
+                            <span class="profile-label-clean d-block text-uppercase"
+                                style="font-size: 0.75rem;">Penempatan Resmi Tim Nafas Bumi:</span>
+                            <strong class="text-dark" style="font-size: 0.95rem;">
+                                <i class="bi bi-pin-map-fill text-danger me-1"></i> Tim Divisi Lapangan 02 &bull; Pantai
+                                Depok, Bantul, DI Yogyakarta
+                            </strong>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3B. STATUS PROGRESS TRANSAKSI DONASI AKTIF (BARU DITAMBAHKAN) -->
+        <div class="bg-white rounded-4 p-4 p-md-5 border shadow-sm mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                <h5 class="fw-bold text-dark mb-0">
+                    <i class="bi bi-receipt-cutoff me-2 text-success"></i>Status Progress Transaksi Donasi
+                </h5>
+
+            </div>
+
+            <!-- CARD DONASI 1: MENUNGGU PEMBAYARAN -->
+            <div class="activity-card p-4 rounded-4 border mb-4">
+                <div
+                    class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2 mb-3 pb-3 border-bottom">
+                    <div>
+                        <span class="badge bg-warning text-dark px-3 py-1 rounded-pill small mb-2"><i
+                                class="bi bi-clock-history me-1"></i>Menunggu Pembayaran</span>
+                        <h5 class="fw-bold mb-1">Rehabilitasi Hutan Mangrove Pesisir</h5>
+                        <p class="text-secondary small mb-0">ID Transaksi: <strong>#NB-20260726-99</strong>
+                        </p>
+                    </div>
+                    <span
+                        class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 rounded-pill fw-bold">
+                        <i class="bi bi-hourglass-split me-1"></i> Sisa Waktu: 23 Jam 59 Menit
+                    </span>
+                </div>
+
+                <!-- Tracker Progress Donasi (3 Tahap) -->
+                <div class="my-4 px-2">
+                    <div class="tracker-steps d-flex justify-content-between position-relative">
+                        <div class="tracker-line-bg"></div>
+                        <div class="tracker-line-progress" style="width: 50%;"></div>
+
+                        <div class="step-item completed text-center">
+                            <div class="step-icon"><i class="bi bi-check-lg"></i></div>
+                            <span class="step-label">1. Donasi Diajukan</span>
+                        </div>
+                        <div class="step-item active text-center">
+                            <div class="step-icon"><i class="bi bi-wallet2"></i></div>
+                            <span class="step-label">2. Menunggu Pembayaran</span>
+                        </div>
+                        <div class="step-item text-center">
+                            <div class="step-icon"><i class="bi bi-patch-check"></i></div>
+                            <span class="step-label">3. Pembayaran Berhasil</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box Detail Pembayaran (Metode + Nominal + Kode VA) -->
+                <div class="p-3 bg-light rounded-3 border mt-3">
+                    <div class="row align-items-center gy-3 gx-2">
+
+                        <!-- 1. Metode Pembayaran -->
+                        <div class="col-12 col-md-4">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="bg-white p-2 rounded-3 border text-center flex-shrink-0"
+                                    style="width: 42px; height: 42px;">
+                                    <i class="bi bi-bank fs-5 text-success"></i>
+                                </div>
+                                <div>
+                                    <span class="profile-label-clean d-block mb-0" style="font-size: 0.72rem;">Metode
+                                        Bayar</span>
+                                    <strong class="text-dark small">BCA Virtual Account</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Nominal yang Harus Transfer (+ Tombol Salin) -->
+                        <div class="col-12 col-md-4">
+                            <div
+                                class="bg-white p-2 px-3 rounded-3 border d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="profile-label-clean d-block mb-0" style="font-size: 0.7rem;">Total
+                                        Tagihan</span>
+                                    <strong class="text-success fs-6" id="dashNominal">Rp 250.000</strong>
+                                </div>
+                                <button type="button"
+                                    class="btn btn-sm btn-light border rounded-pill px-2 py-1 text-secondary"
+                                    style="font-size: 0.75rem;" onclick="copyDashText('dashNominal')">
+                                    <i class="bi bi-copy"></i> Salin
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3. Kode Virtual Account (+ Tombol Salin Utama) -->
+                        <div class="col-12 col-md-4">
+                            <div
+                                class="bg-white p-2 px-3 rounded-3 border d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="profile-label-clean d-block mb-0" style="font-size: 0.7rem;">Kode
+                                        VA</span>
+                                    <strong class="text-dark fs-6" id="dashKodeBayar">62488968367408</strong>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-success rounded-pill px-3 py-1"
+                                    style="background-color: #20623E; border-color: #20623E; font-size: 0.8rem;"
+                                    onclick="copyDashText('dashKodeBayar')">
+                                    <i class="bi bi-copy me-1"></i> Salin
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 4. TAB NAVIGASI RIWAYAT PROGRAM & DONASI -->
+        <div class="bg-white rounded-4 p-4 p-md-5 border shadow-sm">
+            <ul class="nav nav-tabs custom-nav-tabs mb-4" id="dashboardTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="relawan-tab" data-bs-toggle="tab" data-bs-target="#relawan"
+                        type="button" role="tab">
+                        <i class="bi bi-card-checklist me-2"></i>Program Yang Telah Diikuti
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="donasi-tab" data-bs-toggle="tab" data-bs-target="#donasi" type="button"
+                        role="tab">
+                        <i class="bi bi-receipt me-2"></i>Riwayat Donasi & Invoice
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="dashboardTabContent">
+
+                <!-- TAB 1: PROGRAM YANG DIIKUTI -->
+                <div class="tab-pane fade show active" id="relawan" role="tabpanel">
+                    <div class="d-flex flex-column gap-3">
+
+                        <!-- Program Selesai 1 -->
+                        <div class="activity-card p-4">
+                            <div
+                                class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                                <div>
+                                    <span
+                                        class="badge bg-success-subtle text-success px-3 py-1 rounded-pill small mb-2 d-inline-block"><i
+                                            class="bi bi-check-circle-fill me-1"></i>Selesai</span>
+                                    <h5 class="fw-bold mb-1">Aksi Bersih Sampah Pesisir DIY</h5>
+                                    <p class="text-secondary small mb-0"><i class="bi bi-geo-alt text-success me-1"></i>
+                                        Pantai Parangtritis &bull; <i class="bi bi-calendar3 text-success me-1"></i> Mei
+                                        2026</p>
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <button class="btn btn-outline-primary rounded-pill btn-sm px-3 fw-semibold"
+                                        data-bs-toggle="modal" data-bs-target="#testimoniModal">
+                                        <i class="bi bi-chat-square-quote me-1"></i> Tulis Testimoni
+                                    </button>
+                                    <button class="btn btn-outline-success rounded-pill btn-sm px-3 fw-semibold"
+                                        data-bs-toggle="modal" data-bs-target="#sertifikatModal">
+                                        <i class="bi bi-award-fill me-1"></i> E-Sertifikat
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Program Selesai 2 -->
+                        <div class="activity-card p-4">
+                            <div
+                                class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                                <div>
+                                    <span
+                                        class="badge bg-success-subtle text-success px-3 py-1 rounded-pill small mb-2 d-inline-block"><i
+                                            class="bi bi-check-circle-fill me-1"></i>Selesai</span>
+                                    <h5 class="fw-bold mb-1">Penanaman 100 Pohon Mangrove</h5>
+                                    <p class="text-secondary small mb-0"><i class="bi bi-geo-alt text-success me-1"></i>
+                                        Hutan Mangrove Kulon Progo &bull; <i
+                                            class="bi bi-calendar3 text-success me-1"></i> Juni 2026</p>
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <button class="btn btn-outline-primary rounded-pill btn-sm px-3 fw-semibold"
+                                        data-bs-toggle="modal" data-bs-target="#testimoniModal">
+                                        <i class="bi bi-chat-square-quote me-1"></i> Tulis Testimoni
+                                    </button>
+                                    <button class="btn btn-outline-success rounded-pill btn-sm px-3 fw-semibold"
+                                        data-bs-toggle="modal" data-bs-target="#sertifikatModal">
+                                        <i class="bi bi-award-fill me-1"></i> E-Sertifikat
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- TAB 2: RIWAYAT DONASI -->
+                <div class="tab-pane fade" id="donasi" role="tabpanel">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID Transaksi</th>
+                                    <th>Program Kampanye</th>
+                                    <th>Nominal Donasi</th>
+                                    <th>Metode</th>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Aksi / Invoice</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="small fw-semibold text-secondary">#NB-20260726-99</td>
+                                    <td class="fw-bold">Rehabilitasi Hutan Mangrove Pesisir</td>
+                                    <td>Rp 250.000</td>
+                                    <td>BCA VA</td>
+                                    <td>26 Juli 2026</td>
+                                    <td><span class="badge bg-warning text-dark px-3 py-1 rounded-pill">Pending</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <button class="btn btn-light btn-sm rounded-pill px-3" disabled>
+                                            <i class="bi bi-clock me-1"></i> Menunggu Bayar
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="small fw-semibold text-secondary">#NB-20260502-01</td>
+                                    <td class="fw-bold">Tanggapan Darurat Sampah Pantai</td>
+                                    <td>Rp 150.000</td>
+                                    <td>QRIS</td>
+                                    <td>2 Mei 2026</td>
+                                    <td><span class="badge bg-success px-3 py-1 rounded-pill">Berhasil</span></td>
+                                    <td class="text-center">
+                                        <button class="btn btn-outline-success btn-sm rounded-pill px-3"
+                                            data-bs-toggle="modal" data-bs-target="#invoiceModal">
+                                            <i class="bi bi-file-earmark-arrow-down me-1"></i> Lihat Invoice
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================================== MODAL: TULIS TESTIMONI ==================================== -->
+    <div class="modal fade" id="testimoniModal" tabindex="-1" aria-labelledby="testimoniModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-header-title fw-bold text-dark mb-0" id="testimoniModalLabel">Tulis Testimoni &
+                        Ulasan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="formTestimoni">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Pengalaman Selama Mengikuti Kegiatan</label>
+                            <textarea class="form-control rounded-3" rows="4"
+                                placeholder="Ceritakan kesan, pesan, dan pengalaman berharga kamu mengikuti program ini..."
+                                required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Rating Pengalaman</label>
+                            <select class="form-select rounded-3">
+                                <option value="5" selected>⭐⭐⭐⭐⭐ (Sangat Memuaskan & Menginspirasi)</option>
+                                <option value="4">⭐⭐⭐⭐ (Sangat Bagus)</option>
+                                <option value="3">⭐⭐⭐ (Cukup Baik)</option>
+                                <option value="2">⭐⭐ (Kurang Memuaskan)</option>
+                                <option value="1">⭐ (Tidak Memuaskan)</option>
+                            </select>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-light rounded-pill px-4 me-2"
+                                data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-success rounded-pill px-4"
+                                style="background-color: #20623E; border-color: #20623E;">Kirim Testimoni</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================== MODAL: EDIT PROFIL ==================================== -->
+    <div class="modal fade" id="editProfilModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-header-title fw-bold text-dark mb-0">Perbarui Data Diri</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="formEditProfil">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Nama Lengkap</label>
+                                <input type="text" class="form-control rounded-3" value="Nafiza Filia" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Email Address</label>
+                                <input type="email" class="form-control rounded-3" value="hello@example.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Nomor WhatsApp</label>
+                                <input type="text" class="form-control rounded-3" value="+62 812-3456-7890" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Jenis Kelamin</label>
+                                <select class="form-select rounded-3">
+                                    <option value="Perempuan" selected>Perempuan</option>
+                                    <option value="Laki-laki">Laki-laki</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Tanggal Lahir</label>
+                                <input type="date" class="form-control rounded-3" value="2003-05-12">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Kota Domisili</label>
+                                <input type="text" class="form-control rounded-3" value="Sleman, DI Yogyakarta">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Alamat Lengkap</label>
+                                <textarea class="form-control rounded-3"
+                                    rows="3">Jl. Candi Sambisari No. 45, Purwomartani, Kalasan, Sleman, DI Yogyakarta 55571</textarea>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-end">
+                            <button type="button" class="btn btn-light rounded-pill px-4 me-2"
+                                data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-success rounded-pill px-4"
+                                style="background-color: #20623E; border-color: #20623E;">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================== MODAL: E-SERTIFIKAT DIGITAL ==================================== -->
+    <div class="modal fade" id="sertifikatModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-body p-5 text-center" style="border: 8px double #20623E; background-color: #fdfdfd;">
+                    <img src="assets/img/logo.jpg" width="120" height="45" alt="Logo" class="mb-3"
+                        style="object-fit: contain;">
+                    <h3 class="fw-bold text-dark mb-1" style="font-family: 'Georgia', serif;">SERTIFIKAT APRESIASI</h3>
+                    <p class="text-secondary small mb-4">Nomor: Sertifikat/NB/2026/08/0122</p>
+
+                    <p class="mb-1 text-muted">Diberikan secara bangga kepada:</p>
+                    <h2 class="fw-bold text-success mb-3" style="color: #20623E !important; font-size: 2.2rem;">Nafiza
+                        Filia</h2>
+                    <p class="text-dark max-w-md mx-auto mb-4" style="line-height: 1.8;">
+                        Atas kontribusi, dedikasi, dan kerja kerasnya sebagai <strong>Relawan Lapangan</strong> dalam
+                        mensukseskan program gerakan lingkungan <strong>"Aksi Bersih Sampah Pesisir DIY"</strong>.
+                    </p>
+
+                    <div class="d-flex justify-content-around align-items-center mt-5 pt-3 border-top">
+                        <div>
+                            <p class="small text-muted mb-0">Yogyakarta, Mei 2026</p>
+                            <strong class="d-block text-dark mt-4">Tim Founder Nafas Bumi</strong>
+                        </div>
+                        <div class="text-center">
+                            <i class="bi bi-patch-check-fill text-success fs-1"></i>
+                            <p class="small text-muted mb-0 d-block">Terverifikasi Digital</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 no-print">
+                        <button type="button" class="btn btn-light rounded-pill px-4 me-2"
+                            data-bs-dismiss="modal">Tutup</button>
+                        <button type="button" class="btn btn-success rounded-pill px-4"
+                            style="background-color: #20623E; border-color: #20623E;" onclick="window.print()">
+                            <i class="bi bi-printer me-1"></i> Lihat Invoice
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================== MODAL: INVOICE DONASI DIGITAL ==================================== -->
+    <div class="modal fade" id="invoiceModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-body p-5">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="assets/img/logo.jpg" width="110" height="40" alt="Logo Nafas Bumi"
+                                style="object-fit: contain;">
+                        </div>
+                        <div class="text-end">
+                            <h5 class="fw-bold text-success mb-0" style="color: #20623E !important;">KUITANSI DONASI
+                                RESMI</h5>
+                            <span class="small text-secondary">#NB-20260502-01</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <span class="text-secondary small d-block">Diterima Dari:</span>
+                            <strong class="text-dark">Nafiza Filia</strong><br>
+                            <span class="small text-secondary">hello@example.com</span>
+                        </div>
+                        <div class="col-6 text-end">
+                            <span class="text-secondary small d-block">Tanggal Transaksi:</span>
+                            <strong class="text-dark">2 Mei 2026</strong><br>
+                            <span class="small text-success fw-bold"><i class="bi bi-check-circle-fill me-1"></i>Lunas
+                                (Terverifikasi)</span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Keterangan Kampanye</th>
+                                    <th>Metode Pembayaran</th>
+                                    <th class="text-end">Jumlah Donasi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <strong class="d-block">Tanggapan Darurat Sampah Pantai</strong>
+                                        <span class="small text-secondary">Aksi Penyelamatan Ekosistem Pesisir</span>
+                                    </td>
+                                    <td>QRIS Instan</td>
+                                    <td class="text-end fw-bold">Rp 150.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-3 bg-light rounded-3 text-center mb-4">
+                        <p class="small text-secondary mb-0">"Terima kasih atas kepedulian dan aksi nyatamu bersama
+                            Nafas Bumi untuk mewujudkan lingkungan yang lebih sehat."</p>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 no-print">
+                        <button type="button" class="btn btn-light rounded-pill px-4"
+                            data-bs-dismiss="modal">Tutup</button>
+                        <button type="button" class="btn btn-success rounded-pill px-4"
+                            style="background-color: #20623E; border-color: #20623E;" onclick="window.print()">
+                            <i class="bi bi-printer me-1"></i> Cetak Invoice
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================== SECTION: FOOTER NAFAS BUMI ==================================== -->
+    <footer style="background-color: #20623E;" class="text-white pt-5 pb-4">
+        <div class="container">
+
+            <!-- Bagian Atas: Call to Action (CTA) Tengah -->
+            <div class="text-center mb-5">
+                <h2 class="fw-normal mb-3" style="font-size: 1.8rem; font-family: 'Poppins', sans-serif;">Ayo jadi
+                    bagian
+                    dari komunitas yang peduli!</h2>
+                <a href="#" class="btn btn-outline-light px-4" style="border-color:#fff;" data-bs-toggle="modal"
+                    data-bs-target="#modal-register">
+                    Gabung Komunitas
+                </a>
+            </div>
+
+            <div class="my-5"></div>
+
+            <!-- Bagian Bawah: Grid Informasi -->
+            <div class="row gy-4 align-items-start">
+
+                <!-- Kolom 1: Logo & Deskripsi -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="d-flex align-items-center mb-3 d-inline-block">
+                        <img src="assets/img/logofooter.png" width="120" height="45" alt="Logo Nafas Bumi"
+                            style="object-fit: contain; display: block;">
+                    </div>
+                    <p class="small mb-0 pe-lg-4"
+                        style="line-height: 1.8; font-size: 0.88rem; color: rgba(255,255,255,0.7) !important;">
+                        Platform bagi anak muda untuk belajar, bergerak, dan peduli terhadap lingkungan.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Menu Navigasi -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Menu</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html" class="text-decoration-none footer-custom-link">Beranda</a></li>
+                        <li><a href="edukasi.html" class="text-decoration-none footer-custom-link">Edukasi</a></li>
+                        <li><a href="program.html" class="text-decoration-none footer-custom-link">Program</a></li>
+                        <li><a href="komunitas.html" class="text-decoration-none footer-custom-link">Komunitas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Bantuan -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Bantuan</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="#" class="text-decoration-none footer-custom-link">FAQ</a></li>
+                        <li><a href="#" class="text-decoration-none footer-custom-link">Kontak</a></li>
+                        <li><a href="#" class="text-decoration-none footer-custom-link">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Sosial Media -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Sosial Media</h6>
+                    <div class="d-flex align-items-center gap-3 fs-3 pt-1 flex-wrap">
+                        <a href="#" class="footer-social-icon" aria-label="Instagram"><i
+                                class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hak Cipta -->
+            <div class="mt-5 pt-3 border-top border-white border-opacity-10">
+                <p class="small mb-0 text-center" style="font-size: 0.82rem; color: rgba(255,255,255,0.5) !important;">
+                    &copy; 2026 Nafas Bumi. Semua hak dilindungi.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Modal Daftar Relawan -->
+    <div class="modal fade" id="modal-register">
+        <div class="modal-dialog">
+            <form class="modal-content modal-relawan" id="form-register">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5">Daftar Jadi Relawan</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Tutup"></button>
+                </div>
+                <div class="modal-body">
+
+                    <label>Nama Lengkap</label>
+                    <input type="text" class="form-control mb-3" placeholder="Masukan nama lengkap" required>
+
+                    <label>Email</label>
+                    <input type="email" class="form-control mb-3" placeholder="Masukkan email" required>
+
+                    <label>No. WhatsApp</label>
+                    <input type="text" class="form-control mb-3" placeholder="08xxxxxxxxxxxx" required>
+
+                    <div class="row mb-3">
+                        <div class="col-7">
+                            <label>Kota/Provinsi</label>
+                            <input type="text" class="form-control" placeholder="Masukkan nama provinsi" required>
+                        </div>
+                        <div class="col-5">
+                            <label>Usia</label>
+                            <input type="number" class="form-control" placeholder="Masukkan usia" required>
+                        </div>
+                    </div>
+
+                    <label>Pilih Program Relawan</label>
+                    <select class="form-select mb-3" required>
+                        <option value="" selected disabled>Pilih program yang diminati</option>
+                        <option value="mitigasi-bencana">Mitigasi Banjir</option>
+                        <option value="rehabilitasi-hutan-mangrove">Rehabilitasi Hutan Mangrove</option>
+                        <option value="bersih-sungai">Bersih Sungai</option>
+                        <option value="gerakan-tanam-bibit">Gerakan Tanam Bibit</option>
+                        <option value="bersih-pantai">Bersih Pantai</option>
+                        <option value="edukasi-sekolah">Edukasi Sekolah</option>
+                        <option value="bersih-sampah">Bersih Sampah di Jalan</option>
+                    </select>
+
+                    <label>Motivasi</label>
+                    <textarea class="form-control mb-3" rows="3"
+                        placeholder="Kenapa kamu ingin jadi relawan Nafas Bumi?" required></textarea>
+
+                    <label class="d-block mb-2">Pengalaman Relawan</label>
+                    <div class="d-flex gap-2 mb-3" id="pengalaman-group">
+                        <button type="button" class="pengalaman-btn flex-fill" data-value="belum-pernah">Belum
+                            Pernah</button>
+                        <button type="button" class="pengalaman-btn flex-fill" data-value="pernah-1-2x">Pernah
+                            1-2x</button>
+                        <button type="button" class="pengalaman-btn flex-fill"
+                            data-value="berpengalaman">Berpengalaman</button>
+                    </div>
+                    <input type="hidden" name="pengalaman" id="pengalaman-value" required>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="setujuRelawan" required>
+                        <label class="form-check-label" for="setujuRelawan">
+                            Saya menyetujui syarat &amp; ketentuan relawan NafasBumi.
+                            Data saya aman dan hanya digunakan untuk koordinasi program.
+                        </label>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-batal-relawan rounded-2" data-bs-dismiss="modal">Batal</button>
+                    <input type="submit" class="btn btn-daftar-relawan rounded-2" value="Daftar">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Sukses -->
+    <div class="modal fade" id="modal-success" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 p-3">
+
+                <!-- Header Modal -->
+                <div class="modal-header border-0 pb-0">
+                    <h6 class="modal-title fw-bold text-success" style="color: #20623E !important;">
+                        Pendaftaran Relawan Berhasil
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body text-center pt-3">
+
+                    <!-- Ikon & Ucapan Selamat -->
+                    <div class="mb-3">
+                        <div class="d-inline-flex align-items-center justify-content-center text-white rounded-circle mb-2 shadow-sm"
+                            style="width: 65px; height: 65px; background-color: #20623E;">
+                            <i class="bi bi-check-lg fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1 text-dark">Terima Kasih, <span id="suksesNamaRelawan">Teman Bumi</span>!
+                        </h5>
+                        <p class="text-secondary small mb-0">Formulir pendaftaran kamu telah resmi kami terima.</p>
+                    </div>
+
+                    <!-- Box Ringkasan & Status Awal -->
+                    <div class="p-3 bg-light rounded-4 border mb-3 text-start">
+                        <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                            <span class="small text-secondary fw-semibold">Program Pilihan:</span>
+                            <strong class="text-dark small" id="suksesNamaProgram">Bersih Pantai Serentak</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                            <span class="small text-secondary fw-semibold">Status Awal:</span>
+                            <span
+                                class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill small">
+                                <i class="bi bi-send-check me-1"></i>Tahap 1: Dikirim
+                            </span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small text-secondary fw-semibold">Estimasi Proses:</span>
+                            <span class="small fw-bold text-dark"><i
+                                    class="bi bi-clock-history me-1 text-warning-emphasis"></i>1-3 Hari Kerja</span>
+                        </div>
+                    </div>
+
+                    <!-- Informasi Lanjutan -->
+                    <p class="small text-secondary mb-4" style="font-size: 0.82rem; line-height: 1.6;">
+                        <i class="bi bi-info-circle text-success me-1"></i> Tim seleksi akan meninjau berkas kamu. Kamu
+                        bisa memantau perkembangan alur seleksi 7-tahap secara real-time di dashboard.
+                    </p>
+
+                    <!-- Tombol Navigasi -->
+                    <div class="d-grid gap-2">
+                        <a href="dashboard_user.html" class="btn btn-success py-2 rounded-pill fw-semibold shadow-sm"
+                            style="background-color: #20623E; border-color: #20623E;">
+                            Pantau Status Seleksi di Dashboard <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                        <button type="button" class="btn btn-light py-2 rounded-pill fw-semibold text-secondary"
+                            data-bs-dismiss="modal">
+                            Kembali
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/script.js"></script>
+
+    <!-- Internal JavaScript -->
+    <script>
+        function copyDashText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text);
+            alert('Kode pembayaran berhasil disalin: ' + text);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const formTestimoni = document.querySelector('#formTestimoni');
+            const formEditProfil = document.querySelector('#formEditProfil');
+
+            if (formTestimoni) {
+                formTestimoni.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    alert('Terima kasih! Testimoni kamu berhasil dikirim.');
+                    const modalElement = document.getElementById('testimoniModal');
+                    const modalInstance = bootstrap.Modal.getInstance(modalElement);
+                    if (modalInstance) {
+                        modalInstance.hide();
+                    }
+                });
+            }
+
+            if (formEditProfil) {
+                formEditProfil.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    alert('Data diri berhasil diperbarui!');
+                    const modalElement = document.getElementById('editProfilModal');
+                    const modalInstance = bootstrap.Modal.getInstance(modalElement);
+                    if (modalInstance) {
+                        modalInstance.hide();
+                    }
+                });
+            }
+
+            var profileLink = document.getElementById('profileLink');
+            var profilePopup = document.getElementById('profilePopup');
+
+            if (profileLink && profilePopup) {
+                profileLink.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    profilePopup.classList.toggle('show');
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!profileLink.contains(e.target) && !profilePopup.contains(e.target)) {
+                        profilePopup.classList.remove('show');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi - Nafas Bumi</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-edukasi.css?v=3">
+</head>
+
+<body>
+
+    <!--=====================================================================HEADER (FIXED) ==============================================================-->
+    <nav class="navbar navbar-expand-lg px-0 navbar-fixed">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html" style="margin-left: 6rem;">
+                <img src="assets/img/logo.jpg" width="120" height="45" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavLapor"
+                aria-controls="navbarNavLapor" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center order-lg-2" id="navbarNavLapor">
+                <div class="navbar-nav nav-menu">
+                    <a href="index.html" class="nav-link" id="navBeranda">Beranda</a>
+                    <a href="edukasi.html" class="nav-link active" id="navEdukasi">Edukasi</a>
+                    <a href="program.html" class="nav-link">Program</a>
+                    <a href="komunitas.html" class="nav-link">Komunitas</a>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 nav-actions order-lg-3 ms-lg-3">
+                <a href="#" class="nav-link notification-link" aria-label="Notifikasi">
+                    <i class="bi bi-bell"></i>
+                </a>
+                <a href="dashboard user.html" class="nav-link profile-link d-flex align-items-center gap-2"
+                    aria-label="Profil akun" style="margin-right: 6rem;" id="profileLink" aria-haspopup="true"
+                    aria-expanded="false">
+                    <i class="bi bi-person-circle"></i>
+                </a>
+                <div class="profile-popup" id="profilePopup" role="menu" aria-hidden="true">
+                    <a href="login.html" class="popup-btn" role="menuitem">Masuk</a>
+                    <a href="daftar.html" class="popup-btn" role="menuitem">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <div id="listView">
+        <section class="hero-section position-relative">
+            <img src="assets/img/edukasi1.jpg" alt="Menjaga Bumi, Dimulai dari Kita." class="hero-bg-img">
+
+            <div class="hero-overlay d-flex align-items-center justify-content-center text-center">
+                <h1 class="hero-title">
+                    "Menjaga Bumi,<br>Dimulai dari Kita."
+                </h1>
+            </div>
+
+            <div class="hero-bottom-fade"></div>
+        </section>
+
+        <section class="info-section position-relative py-0">
+            <div class="wave-decoration"></div>
+
+            <div class="container">
+                <div class="info-card-custom mx-auto text-center">
+                    <p class="info-card-text mb-0">
+                        Edukasi lingkungan yang menyediakan artikel, tips, dan informasi seputar gaya hidup
+                        berkelanjutan.
+                        Kami percaya bahwa perubahan besar berawal dari langkah kecil yang dilakukan bersama demi bumi
+                        yang lebih hijau dan masa depan yang lebih baik.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 mt-3" id="artikelSection">
+            <div class="container">
+                <h2 class="fw-bold mb-4 artikel-title">Edukasi Lingkungan dan Tips Gaya Hidup Ramah Lingkungan</h2>
+
+                <div class="artikel-grid" id="artikelGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <section id="detailView" class="d-none">
+        <div class="detail-hero position-relative">
+            <img id="detailHeroImg" src="" alt="" class="detail-hero-img">
+            <div class="detail-hero-overlay"></div>
+
+            <button type="button" class="detail-back-btn" id="backBtn" aria-label="Kembali">
+                <i class="bi bi-arrow-left"></i>
+            </button>
+
+            <div class="detail-hero-caption">
+                <span class="detail-tag" id="detailTag">Tips Hijau</span>
+                <h1 class="detail-title" id="detailTitle">Judul Artikel</h1>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="detail-quote-box">
+                <p class="mb-0" id="detailQuote">"Kutipan artikel."</p>
+            </div>
+
+            <article class="detail-content">
+                <h2 class="detail-heading" id="detailHeading1">Judul Bagian 1</h2>
+                <p class="detail-text" id="detailText1">Isi paragraf.</p>
+
+                <h2 class="detail-heading" id="detailHeading2">Judul Bagian 2</h2>
+                <ol class="detail-list" id="detailList"></ol>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================================== SECTION: FOOTER NAFAS BUMI ==================================== -->
+    <footer style="background-color: #20623E;" class="text-white pt-5 pb-4">
+        <div class="container">
+
+            <!-- Bagian Atas: Call to Action (CTA) Tengah -->
+            <div class="text-center mb-5">
+                <h2 class="fw-normal mb-3" style="font-size: 1.8rem; font-family: 'Poppins', sans-serif;">Ayo jadi
+                    bagian
+                    dari komunitas yang peduli!</h2>
+                <a href="#" class="btn btn-outline-light px-4" style="border-color:#fff;" data-bs-toggle="modal"
+                    data-bs-target="#modal-register">
+                    Gabung Komunitas
+                </a>
+            </div>
+
+            <div class="my-5"></div>
+
+            <!-- Bagian Bawah: Grid Informasi -->
+            <div class="row gy-4 align-items-start">
+
+                <!-- Kolom 1: Logo & Deskripsi -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="d-flex align-items-center mb-3 d-inline-block">
+                        <img src="assets/img/logofooter.png" width="120" height="45" alt="Logo Nafas Bumi"
+                            style="object-fit: contain; display: block;">
+                    </div>
+                    <p class="small mb-0 pe-lg-4"
+                        style="line-height: 1.8; font-size: 0.88rem; color: rgba(255,255,255,0.7) !important;">
+                        Platform bagi anak muda untuk belajar, bergerak, dan peduli terhadap lingkungan.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Menu Navigasi -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Menu</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html" class="text-decoration-none footer-custom-link">Beranda</a></li>
+                        <li><a href="edukasi.html" class="text-decoration-none footer-custom-link">Edukasi</a></li>
+                        <li><a href="program.html" class="text-decoration-none footer-custom-link">Program</a></li>
+                        <li><a href="komunitas.html" class="text-decoration-none footer-custom-link">Komunitas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Bantuan -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Bantuan</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="#" class="text-decoration-none footer-custom-link">FAQ</a></li>
+                        <li><a href="#" class="text-decoration-none footer-custom-link">Kontak</a></li>
+                        <li><a href="#" class="text-decoration-none footer-custom-link">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Sosial Media -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Sosial Media</h6>
+                    <div class="d-flex align-items-center gap-3 fs-3 pt-1 flex-wrap">
+                        <a href="#" class="footer-social-icon" aria-label="Instagram"><i
+                                class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hak Cipta -->
+            <div class="mt-5 pt-3 border-top border-white border-opacity-10">
+                <p class="small mb-0 text-center" style="font-size: 0.82rem; color: rgba(255,255,255,0.5) !important;">
+                    &copy; 2026 Nafas Bumi. Semua hak dilindungi.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Modal Daftar Relawan -->
+    <div class="modal fade" id="modal-register">
+        <div class="modal-dialog">
+            <form class="modal-content modal-relawan" id="form-register">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5">Daftar Jadi Relawan</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Tutup"></button>
+                </div>
+                <div class="modal-body">
+
+                    <label>Nama Lengkap</label>
+                    <input type="text" class="form-control mb-3" placeholder="Masukan nama lengkap" required>
+
+                    <label>Email</label>
+                    <input type="email" class="form-control mb-3" placeholder="Masukkan email" required>
+
+                    <label>No. WhatsApp</label>
+                    <input type="text" class="form-control mb-3" placeholder="08xxxxxxxxxxxx" required>
+
+                    <div class="row mb-3">
+                        <div class="col-7">
+                            <label>Kota/Provinsi</label>
+                            <input type="text" class="form-control" placeholder="Masukkan nama provinsi" required>
+                        </div>
+                        <div class="col-5">
+                            <label>Usia</label>
+                            <input type="number" class="form-control" placeholder="Masukkan usia" required>
+                        </div>
+                    </div>
+
+                    <label>Pilih Program Relawan</label>
+                    <select class="form-select mb-3" required>
+                        <option value="" selected disabled>Pilih program yang diminati</option>
+                        <option value="mitigasi-bencana">Mitigasi Banjir</option>
+                        <option value="rehabilitasi-hutan-mangrove">Rehabilitasi Hutan Mangrove</option>
+                        <option value="bersih-sungai">Bersih Sungai</option>
+                        <option value="gerakan-tanam-bibit">Gerakan Tanam Bibit</option>
+                        <option value="bersih-pantai">Bersih Pantai</option>
+                        <option value="edukasi-sekolah">Edukasi Sekolah</option>
+                        <option value="bersih-sampah">Bersih Sampah di Jalan</option>
+                    </select>
+
+                    <label>Motivasi</label>
+                    <textarea class="form-control mb-3" rows="3"
+                        placeholder="Kenapa kamu ingin jadi relawan Nafas Bumi?" required></textarea>
+
+                    <label class="d-block mb-2">Pengalaman Relawan</label>
+                    <div class="d-flex gap-2 mb-3" id="pengalaman-group">
+                        <button type="button" class="pengalaman-btn flex-fill" data-value="belum-pernah">Belum
+                            Pernah</button>
+                        <button type="button" class="pengalaman-btn flex-fill" data-value="pernah-1-2x">Pernah
+                            1-2x</button>
+                        <button type="button" class="pengalaman-btn flex-fill"
+                            data-value="berpengalaman">Berpengalaman</button>
+                    </div>
+                    <input type="hidden" name="pengalaman" id="pengalaman-value" required>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="setujuRelawan" required>
+                        <label class="form-check-label" for="setujuRelawan">
+                            Saya menyetujui syarat &amp; ketentuan relawan NafasBumi.
+                            Data saya aman dan hanya digunakan untuk koordinasi program.
+                        </label>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-batal-relawan rounded-2" data-bs-dismiss="modal">Batal</button>
+                    <input type="submit" class="btn btn-daftar-relawan rounded-2" value="Daftar">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Sukses -->
+        <div class="modal fade" id="modal-success" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 p-3">
+                    
+                    <!-- Header Modal -->
+                    <div class="modal-header border-0 pb-0">
+                        <h6 class="modal-title fw-bold text-success" style="color: #20623E !important;">
+                            Pendaftaran Relawan Berhasil
+                        </h6>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body text-center pt-3">
+                        
+                        <!-- Ikon & Ucapan Selamat -->
+                        <div class="mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center text-white rounded-circle mb-2 shadow-sm" style="width: 65px; height: 65px; background-color: #20623E;">
+                                <i class="bi bi-check-lg fs-1"></i>
+                            </div>
+                            <h5 class="fw-bold mb-1 text-dark">Terima Kasih, <span id="suksesNamaRelawan">Teman Bumi</span>!</h5>
+                            <p class="text-secondary small mb-0">Formulir pendaftaran kamu telah resmi kami terima.</p>
+                        </div>
+
+                        <!-- Box Ringkasan & Status Awal -->
+                        <div class="p-3 bg-light rounded-4 border mb-3 text-start">
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                <span class="small text-secondary fw-semibold">Program Pilihan:</span>
+                                <strong class="text-dark small" id="suksesNamaProgram">Bersih Pantai Serentak</strong>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                <span class="small text-secondary fw-semibold">Status Awal:</span>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill small">
+                                    <i class="bi bi-send-check me-1"></i>Tahap 1: Dikirim
+                                </span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small text-secondary fw-semibold">Estimasi Proses:</span>
+                                <span class="small fw-bold text-dark"><i class="bi bi-clock-history me-1 text-warning-emphasis"></i>1-3 Hari Kerja</span>
+                            </div>
+                        </div>
+
+                        <!-- Informasi Lanjutan -->
+                        <p class="small text-secondary mb-4" style="font-size: 0.82rem; line-height: 1.6;">
+                            <i class="bi bi-info-circle text-success me-1"></i> Tim seleksi akan meninjau berkas kamu. Kamu bisa memantau perkembangan alur seleksi 7-tahap secara real-time di dashboard.
+                        </p>
+
+                        <!-- Tombol Navigasi -->
+                        <div class="d-grid gap-2">
+                            <a href="dashboard_user.html" class="btn btn-success py-2 rounded-pill fw-semibold shadow-sm" style="background-color: #20623E; border-color: #20623E;">
+                                Pantau Status Seleksi di Dashboard <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                            <button type="button" class="btn btn-light py-2 rounded-pill fw-semibold text-secondary" data-bs-dismiss="modal">
+                                Kembali
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/script.js"></script>
+
+    <script>
+        // Data artikel
+        const artikelMenanamPohon = {
+            img: "assets/img/edukasi1.jpg",
+            title: "Edukasi Hijau : Belajar Menanam Pohon",
+            tag: "Edukasi Hijau",
+            quote: "Langkah nyata memulihkan ekosistem Nusantara dengan menanam pohon sembari menyelaras-harmonikan ritme pernapasan kita dengan denyut kehidupan bumi.",
+            heading1: "Harmoni Pernapasan: Menanam Pohon, Menolak Kerusakan",
+            text1: "Menanam pohon bukan sekadar membenamkan bibit ke tanah. Melalui NafasBumi, kita belajar menghubungkan detak jantung dan ritme napas kita dengan ekosistem sekeliling.",
+            heading2: "4 Cara Konkret",
+            list: [
+                "Pilih bibit spesies lokal seperti Sengon, Trembesi, atau Mahoni",
+                "Tarik napas dalam-dalam saat mengangkat tanah",
+                "Jangan merusak jaringan akar sekunder",
+                "Siram secukupnya di waktu pagi atau sore",
+
+            ]
+        };
+        const artikelHematAir = {
+            img: "assets/img/edukasi2.jpg",
+            title: "Cara Mudah Menghemat Penggunaan Air",
+            tag: "Tips Hijau",
+            quote: "Setiap tetes air sangat berharga. Menghemat air hari ini berarti menjaga kehidupan dan lingkungan untuk masa depan.",
+            heading1: "Mengapa Menghemat Air Itu Penting?",
+            text1: "Air bersih merupakan sumber daya yang terbatas, sementara kebutuhan manusia terus meningkat setiap tahunnya. Dengan menggunakan air secara bijak, kita dapat mengurangi pemborosan, menjaga kelestarian lingkungan, serta memastikan ketersediaan air bagi generasi mendatang.",
+            heading2: "5 Cara Konkret",
+            list: [
+                "Matikan Keran Saat Tidak Digunakan",
+                "Perbaiki Keran yang Bocor",
+                "Gunakan Air Bekas yang Masih Layak",
+                "Mandi Secukupnya",
+                "Tampung Air Hujan"
+            ]
+        };
+        const artikelHematEnergi = {
+            img: "assets/img/edukasi3.jpg",
+            title: "Edukasi Hemat Energi : Langkah Kecil Untuk Bumi",
+            tag: "Hemat Energi",
+            quote: "Mengurangi konsumsi listrik dan air tidak hanya memangkas pengeluaran, tetapi juga langkah nyata menurunkan emisi karbon bagi bumi kita. inilah langkah kontrakret yang bisa dilakukan hari ini.",
+            heading1: "Mengapa Hemat Energi Itu Penting?",
+            text1: "Setiap kilowatt-jam listrik dari pembangkit fosil memproduksi emisi karbon yang mempercepat pemanasan global.",
+            heading2: "4 Cara Konkret",
+            list: [
+                "Matikan lampu saat tidak digunakan",
+                "Tutup rapat keran air",
+                "Hindari mode siaga pada elektronik",
+                "Beralih ke lampu LED"
+            ]
+        };
+        const artikelKurangiPlastik = {
+            img: "assets/img/edukasi4.jpg",
+            title: "Cara Mudah Kurangi Sampah Plastik di Rumah",
+            tag: "Tips Hijau",
+            quote: "Indonesia adalah penyumbang sampah plastik laut terbesar kedua di dunia. Mulai dari dapur, inilah langkah konkret yang bisa dilakukan hari ini.",
+            heading1: "Mengapa Plastik Sekali Pakai Berbahaya?",
+            text1: "Setiap tahun jutaan ton plastik mengalir ke laut kita. Dapur adalah salah satu titik utama penghasilan sampah plastik.",
+            heading2: "5 Cara Konkret",
+            list: [
+                "Bawa kantong kain sendiri saat belanja",
+                "Gunakan botol minum reusable",
+                "Pilih produk tanpa kemasan berlebih",
+                "Pisahkan sampah organik dan anorganik",
+                "Dukung warung ramah lingkungan"
+            ]
+        };
+        const artikelKualitasUdara = {
+            img: "assets/img/edukasi5.jpg",
+            title: "Cara Mudah Menjaga Kualitas Udara",
+            tag: "Tips Hijau",
+            quote: "Udara yang bersih adalah hak setiap orang. Menjaganya adalah tanggung jawab kita bersama.",
+            heading1: "Mengapa Kualitas Udara Menurun?",
+            text1: "Polusi kendaraan, asap pabrik, dan pembakaran sampah menjadi penyebab utama menurunnya kualitas udara di perkotaan maupun pedesaan.",
+            heading2: "5 Cara Konkret",
+            list: [
+                "Kurangi penggunaan kendaraan pribadi",
+                "Tanam tanaman penyerap polutan di rumah",
+                "Hindari membakar sampah sembarangan",
+                "Gunakan transportasi umum atau bersepeda",
+                "Rawat kendaraan agar emisi tetap terkendali"
+            ]
+        };
+        const artikelHematEnergi2 = { ...artikelHematEnergi, img: "assets/img/edukasi6.jpg" };
+
+        const artikelList = [
+            artikelMenanamPohon,
+            artikelHematAir,
+            artikelHematEnergi,
+            artikelKurangiPlastik,
+            artikelKualitasUdara,
+            artikelHematEnergi2,
+            artikelMenanamPohon,
+            artikelHematAir,
+            artikelHematEnergi,
+            artikelKurangiPlastik,
+            artikelKualitasUdara,
+            artikelHematEnergi2
+        ];
+
+        document.getElementById('artikelGrid').innerHTML = artikelList.map((a, i) => `
+            <article class="artikel-card" data-index="${i}" role="button" tabindex="0">
+                <div class="artikel-card__img">
+                    <img src="${a.img}" alt="${a.title}" loading="lazy">
+                </div>
+                <div class="artikel-card__body">
+                    <h3 class="artikel-card__title">${a.title}</h3>
+                </div>
+            </article>
+        `).join('');
+
+        // Klik kartu artikel -> tampilkan detail di halaman yang sama
+        const listView = document.getElementById('listView');
+        const detailView = document.getElementById('detailView');
+
+        function showDetail(data) {
+            document.getElementById('detailHeroImg').src = data.img;
+            document.getElementById('detailHeroImg').alt = data.title;
+            document.getElementById('detailTag').textContent = data.tag;
+            document.getElementById('detailTitle').textContent = data.title;
+            document.getElementById('detailQuote').textContent = '"' + data.quote + '"';
+            document.getElementById('detailHeading1').textContent = data.heading1;
+            document.getElementById('detailText1').textContent = data.text1;
+            document.getElementById('detailHeading2').textContent = data.heading2;
+            document.getElementById('detailList').innerHTML = data.list.map(item => `<li>${item}</li>`).join('');
+
+            listView.classList.add('d-none');
+            detailView.classList.remove('d-none');
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            requestAnimationFrame(() => {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                // Tambahan untuk mobile
+                document.documentElement.scrollTop = 0;
+                document.body.scrollTop = 0;
+            });
+
+            // Second fallback: scroll lagi setelah gambar dimuat
+            const heroImg = document.getElementById('detailHeroImg');
+            heroImg.addEventListener('load', function onLoad() {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                heroImg.removeEventListener('load', onLoad);
+            });
+        }
+
+        function hideDetail() {
+            detailView.classList.add('d-none');
+            listView.classList.remove('d-none');
+
+            // Kembali ke atas halaman list
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            requestAnimationFrame(() => {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            });
+        }
+
+        document.querySelectorAll('.artikel-card').forEach(card => {
+            const openDetail = () => showDetail(artikelList[Number(card.dataset.index)]);
+            card.addEventListener('click', openDetail);
+            card.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openDetail();
+                }
+            });
+        });
+
+        document.getElementById('backBtn').addEventListener('click', function () {
+            if (fromBeranda) {
+                window.location.href = 'index.html#edukasi-preview';
+            } else {
+                hideDetail();
+            }
+        });
+
+        let fromBeranda = false;
+
+        // Buka langsung detail artikel kalau datang dari link beranda (mis. edukasi.html#a0)
+        if (location.hash.startsWith('#a')) {
+            const idx = Number(location.hash.slice(2));
+            if (!isNaN(idx) && artikelList[idx]) {
+                showDetail(artikelList[idx]);
+            }
+
+            fromBeranda = true;
+            document.getElementById('navEdukasi').classList.remove('active');
+            document.getElementById('navBeranda').classList.add('active');
+        }
+        // ============ FITUR KLIK KOTAK LANGSUNG SCROLL ============
+        const infoCard = document.querySelector('.info-card-custom');
+        const artikelGrid = document.getElementById('artikelGrid');
+
+        if (infoCard && artikelGrid) {
+            infoCard.style.cursor = 'pointer';
+            infoCard.setAttribute('title', 'Klik untuk melihat artikel');
+
+            infoCard.addEventListener('click', function () {
+                artikelGrid.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            });
+        }
+
+        // Toggle dropdown profil
+        const profileLink = document.getElementById('profileLink');
+        const profilePopup = document.getElementById('profilePopup');
+
+        if (profileLink && profilePopup) {
+            profileLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                const isOpen = profilePopup.classList.toggle('show');
+                profileLink.setAttribute('aria-expanded', isOpen);
+                profilePopup.setAttribute('aria-hidden', !isOpen);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!profileLink.contains(e.target) && !profilePopup.contains(e.target)) {
+                    profilePopup.classList.remove('show');
+                    profileLink.setAttribute('aria-expanded', false);
+                    profilePopup.setAttribute('aria-hidden', true);
+                }
+            });
+        }
+
+        // Data berita untuk fungsi bukaArtikel
+        const dataBeritaLengkap = {
+            'sampah-plastik': {
+                img: "assets/img/berita1.jpg",
+                title: "Tumpukan Sampah Plastik Menutupi Pantai",
+                date: "2 Mei 2026",
+                paragraphs: ["Pemandangan memprihatinkan terlihat di sepanjang garis pantai...", "Berdasarkan pengamatan di lapangan...", "Kondisi ini tidak hanya merusak keindahan...", "Sejumlah pihak menilai perlu adanya kolaborasi..."]
+            },
+            'limbah-pabrik': {
+                img: "assets/img/berita2.jpg",
+                title: "Pembuangan Limbah Pabrik ke Sungai",
+                date: "5 Juni 2026",
+                paragraphs: ["Warga di sekitar kawasan industri mengeluhkan perubahan warna...", "Limbah cair beracun yang tidak diolah terlebih dahulu..."]
+            },
+            'kebakaran-hutan': {
+                img: "assets/img/berita3.jpg",
+                title: "Kebakaran Hutan Akibat Penebangan Liar",
+                date: "13 Juni 2026",
+                paragraphs: ["Penebangan liar yang merusak struktur kanopi hutan...", "Darurat titik api ini kian memperparah bencana..."]
+            },
+            'pilah-sampah': {
+                img: "assets/img/berita4.jpg",
+                title: "Minimnya Kesadaran Warga Pilah Sampah dari Rumah",
+                date: "1 Juli 2026",
+                paragraphs: ["Banyak rumah tangga masih mencampur sampah organik dan anorganik..."]
+            },
+            'saluran-air': {
+                img: "assets/img/berita5.jpg",
+                title: "Saluran Air Tersumbat Sampah, Picu Genangan saat Hujan",
+                date: "3 Juli 2026",
+                paragraphs: ["Sampah yang menumpuk di selokan dan saluran drainase warga..."]
+            },
+            'sungai-kecil': {
+                img: "assets/img/berita6.jpg",
+                title: "Sungai Kecil di Permukiman Dipenuhi Sampah Rumah Tangga",
+                date: "4 Juli 2026",
+                paragraphs: ["Selokan dan sungai kecil di permukiman dipenuhi sampah rumah tangga..."]
+            }
+        };
+
+        function bukaArtikel(idBerita) {
+            const berita = dataBeritaLengkap[idBerita];
+            if (berita) {
+                localStorage.setItem('selectedBerita', JSON.stringify(berita));
+                window.location.href = 'berita.html';
+            } else {
+                alert("Maaf, data artikel belum tersedia.");
+            }
+        }
+
+        // Form Relawan
+        document.addEventListener('DOMContentLoaded', function () {
+            var formRegister = document.getElementById('form-register');
+            var registerModalEl = document.getElementById('modal-register');
+            var successModalEl = document.getElementById('modal-success');
+            var registerModal = bootstrap.Modal.getOrCreateInstance(registerModalEl);
+            var successModal = bootstrap.Modal.getOrCreateInstance(successModalEl);
+
+            if (formRegister) {
+                formRegister.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    registerModal.hide();
+                    registerModalEl.addEventListener('hidden.bs.modal', function onHidden() {
+                        successModal.show();
+                        registerModalEl.removeEventListener('hidden.bs.modal', onHidden);
+                        formRegister.reset();
+                    });
+                });
+            }
+
+            // Pilihan Pengalaman Relawan (button group)
+            var pengalamanBtns = document.querySelectorAll('.pengalaman-btn');
+            var pengalamanValue = document.getElementById('pengalaman-value');
+            pengalamanBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    pengalamanBtns.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    pengalamanValue.value = btn.getAttribute('data-value');
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>

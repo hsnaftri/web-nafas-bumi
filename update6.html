@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Beranda - Nafas Bumi</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+    <!--=====================================================================HEADER (FIXED) ==============================================================-->
+    <nav class="navbar navbar-expand-lg px-0 navbar-fixed">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html" style="margin-left: 6rem;">
+                <img src="assets/img/logo.jpg" width="120" height="45" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavLapor"
+                aria-controls="navbarNavLapor" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center order-lg-2" id="navbarNavLapor">
+                <div class="navbar-nav nav-menu">
+                    <a href="index.html" class="nav-link active">Beranda</a>
+                    <a href="edukasi.html" class="nav-link">Edukasi</a>
+                    <a href="program.html" class="nav-link">Program</a>
+                    <a href="komunitas.html" class="nav-link">Komunitas</a>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 nav-actions order-lg-3 ms-lg-3">
+                <a href="#" class="nav-link notification-link" aria-label="Notifikasi">
+                    <i class="bi bi-bell"></i>
+                </a>
+                <a href="dashboard user.html" class="nav-link profile-link d-flex align-items-center gap-2"
+                    aria-label="Profil akun" style="margin-right: 6rem;" id="profileLink" aria-haspopup="true"
+                    aria-expanded="false">
+                    <i class="bi bi-person-circle"></i>
+                </a>
+                <div class="profile-popup" id="profilePopup" role="menu" aria-hidden="true">
+                    <a href="login.html" class="popup-btn" role="menuitem">Masuk</a>
+                    <a href="daftar.html" class="popup-btn" role="menuitem">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SPACER - pengganti posisi navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- ==================================== START: KONTEN UTAMA ARTIKEL ==================================== -->
+    <main class="article-detail-section mb-5">
+
+        <!-- 1. GAMBAR UTAMA / HERO IMAGE DENGAN TOMBOL KEMBALI -->
+        <div class="position-relative w-100 mb-4" style="max-height: 480px; overflow: hidden;">
+            <!-- Tombol Kembali (Floating Back Button) -->
+            <a href="javascript:history.back()"
+                class="btn-back-floating position-absolute top-0 start-0 m-3 m-md-4 text-white text-decoration-none d-flex align-items-center justify-content-center"
+                style="z-index: 10;">
+                <i class="bi bi-arrow-left-circle-fill fs-1"></i>
+            </a>
+
+            <!-- Gambar Headline -->
+            <img src="assets/img/berita6.jpg" alt="Saluran Air Tersumbat Sampah, Picu Genangan saat Hujan"
+                class="w-100 object-fit-cover" style="height: 480px; object-position: center;">
+        </div>
+
+        <!-- 2. CONTAINER TEKS ARTIKEL -->
+        <div class="container" style="max-width: 1050px;">
+
+            <!-- Judul Artikel -->
+            <h1 class="fw-bold text-dark mb-4 style-article-title"
+                style="color: #20623E !important; font-size: 1.85rem; line-height: 1.4;">
+                Saluran Air Tersumbat Sampah, Picu Genangan saat Hujan
+            </h1>
+
+            <!-- Meta Info (Tanggal & Penulis) -->
+            <div
+                class="d-flex justify-content-between align-items-center py-3 my-4 border-top border-bottom text-secondary small">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-calendar3 fs-6"></i>
+                    <span>2 Mei 2026</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-person fs-5"></i>
+                    <span>Tim Nafas Bumi</span>
+                </div>
+            </div>
+
+            <!-- Isi Paragraf Artikel -->
+            <div class="article-content text-dark"
+                style="font-size: 0.96rem; line-height: 1.95; color: #33463d !important;">
+
+                <p class="mb-4">
+                    Tumpukan sampah yang menumpuk di selokan dan saluran drainase menjadi pemandangan yang kerap
+                    dijumpai, terutama di kawasan padat penduduk. Kebiasaan warga membuang sampah sembarangan ke saluran
+                    air secara langsung berkontribusi besar pada tersumbatnya aliran air, terutama sampah plastik yang
+                    sulit terurai dan mudah menyangkut di celah-celah saluran.
+                </p>
+
+                <p class="mb-4">
+                    Selain sampah rumah tangga, sedimentasi berupa lumpur dan tanah yang terbawa air hujan juga turut
+                    memperparah kondisi saluran drainase. Kombinasi antara sampah dan sedimentasi ini membuat kapasitas
+                    saluran air semakin berkurang dari waktu ke waktu, sementara pembersihan rutin jarang dilakukan
+                    secara menyeluruh.Ketika hujan deras turun, air tidak dapat mengalir dengan lancar akibat sumbatan
+                    tersebut, sehingga memicu terjadinya genangan bahkan banjir kecil di sejumlah titik, terutama di
+                    area permukiman yang berada di dataran rendah. Genangan ini dapat bertahan selama berjam-jam bahkan
+                    berhari-hari jika tidak segera ditangani. Kondisi ini tidak hanya mengganggu aktivitas warga
+                    sehari-hari, tetapi juga berpotensi menimbulkan risiko kesehatan akibat genangan air yang kotor dan
+                    tercampur sampah. Genangan air yang menggenang dalam waktu lama juga berpotensi menjadi tempat
+                    berkembang biaknya nyamuk, yang meningkatkan risiko penyebaran penyakit demam berdarah di lingkungan
+                    sekitar.
+                </p>
+
+                <p class="mb-4">
+                    Perbaikan sistem drainase serta kesadaran kolektif untuk tidak membuang sampah ke saluran air
+                    menjadi kunci untuk mencegah masalah ini terus berulang setiap musim hujan. Selain itu, diperlukan
+                    juga program kerja bakti rutin untuk membersihkan saluran air secara berkala sebelum memasuki musim
+                    penghujan.
+                </p>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- CSS Tambahan Khusus Halaman Artikel (Bisa ditaruh di <style> internal atau style.css) -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            padding-top: 40px;
+        }
+
+        .btn-back-floating {
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            opacity: 0.85;
+        }
+
+        .btn-back-floating:hover {
+            transform: scale(1.08);
+            opacity: 1;
+        }
+
+        .article-content p {
+            text-align: justify;
+        }
+
+        @media (max-width: 576px) {
+            .style-article-title {
+                font-size: 1.4rem !important;
+            }
+        }
+    </style>
+    <!-- ==================================== SECTION: FOOTER NAFAS BUMI ==================================== -->
+    <footer style="background-color: #20623E;" class="text-white pt-5 pb-4">
+        <div class="container">
+
+            <!-- Bagian Atas: Call to Action (CTA) Tengah -->
+            <div class="text-center mb-5">
+                <h2 class="fw-normal mb-3" style="font-size: 1.8rem; font-family: 'Poppins', sans-serif;">Ayo jadi
+                    bagian
+                    dari komunitas yang peduli!</h2>
+                <a href="#" class="btn btn-outline-light px-5 py-2 btn-footer-join" data-bs-toggle="modal"
+                    data-bs-target="#modal-register">
+                    Gabung Komunitas
+                </a>
+            </div>
+
+            <div class="my-5"></div>
+
+            <!-- Bagian Bawah: Grid Informasi -->
+            <div class="row gy-4 align-items-start">
+
+                <!-- Kolom 1: Logo & Deskripsi -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="d-flex align-items-center mb-3 d-inline-block">
+                        <img src="assets/img/logofooter.png" width="120" height="45" alt="Logo Nafas Bumi"
+                            style="object-fit: contain; display: block;">
+                    </div>
+                    <p class="small mb-0 pe-lg-4"
+                        style="line-height: 1.8; font-size: 0.88rem; color: rgba(255,255,255,0.7) !important;">
+                        Platform bagi anak muda untuk belajar, bergerak, dan peduli terhadap lingkungan.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Menu Navigasi -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Menu</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html" class="text-decoration-none footer-custom-link">Beranda</a></li>
+                        <li><a href="edukasi.html" class="text-decoration-none footer-custom-link">Edukasi</a></li>
+                        <li><a href="program.html" class="text-decoration-none footer-custom-link">Program</a></li>
+                        <li><a href="komunitas.html" class="text-decoration-none footer-custom-link">Komunitas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Bantuan -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Bantuan</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="#" class="text-decoration-none footer-custom-link">FAQ</a></li>
+                        <li><a href="#" class="text-decoration-none footer-custom-link">Kontak</a></li>
+                        <li><a href="#" class="text-decoration-none footer-custom-link">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Sosial Media -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.95rem; letter-spacing: 0.5px;">Sosial Media</h6>
+                    <div class="d-flex align-items-center gap-3 fs-3 pt-1 flex-wrap">
+                        <a href="#" class="footer-social-icon" aria-label="Instagram"><i
+                                class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hak Cipta -->
+            <div class="mt-5 pt-3 border-top border-white border-opacity-10">
+                <p class="small mb-0 text-center" style="font-size: 0.82rem; color: rgba(255,255,255,0.5) !important;">
+                    &copy; 2026 Nafas Bumi. Semua hak dilindungi.
+                </p>
+            </div>
+
+        </div>
+    </footer>

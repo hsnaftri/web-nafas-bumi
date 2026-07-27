@@ -1,0 +1,478 @@
+:root {
+    --green-dark: #2f4a34;
+    --green-mid: #3f6146;
+    --text-muted: #6b7268;
+
+   
+    --fs-hero: 2.6rem;
+    --fs-section-title: 1.5rem;
+    --fs-card-title: 1rem;
+    --fs-body: 1.05rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #22291f;
+    margin: 0;
+}
+
+/* ---------- NAVBAR ---------- */
+/* Dropdown kecil saat ikon profil diklik */
+.nav-actions { position: relative; }
+.profile-popup {
+    display: none;
+    position: absolute;
+    top: 42px;
+    right: 6rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(30,46,30,.15);
+    border: 1px solid #eef0ec;
+    overflow: hidden;
+    min-width: 140px;
+    z-index: 20;
+}
+.profile-popup.show { display: block; }
+.profile-popup .popup-btn {
+    display: block; padding: 12px 18px; color: var(--green-dark);
+    font-size: .9rem; text-decoration: none; font-weight: 500;
+}
+.profile-popup .popup-btn:hover { background: #f3f6f2; }
+
+.navbar {
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    margin-bottom: 5px;
+}
+
+.navbar-brand {
+    margin-bottom: 0;
+}
+
+.container-fluid.mt-1 > hr {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Efek hover */
+.nav-menu a:hover {
+    color: #006400;
+    border-bottom: 3px solid #006400;
+}
+
+/* Menu aktif */
+.nav-menu a.active {
+    color: #006400;
+    border-bottom: 3px solid #006400;
+}
+
+.nav-actions {
+    margin-left: auto;
+}
+
+.nav-actions .nav-link {
+    color: #555;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+}
+
+.nav-actions .nav-link:hover {
+    color: #006400;
+    text-decoration: none;
+}
+
+.notification-link {
+    font-size: 1.25rem;
+}
+
+.profile-link i {
+    font-size: 1.25rem;
+}
+/* ============ REVISI HERO & INFO (BARU) ============ */
+.hero-section {
+    height: 550px;
+    overflow: visible; 
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 2;
+}
+
+.hero-title {
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 3rem;
+    line-height: 1.3;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    padding: 0 15px;
+}
+
+.hero-bottom-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
+    z-index: 3;
+}
+
+
+.info-section {
+    position: relative; /* Kunci koordinat utama agar daun tidak lari ke navbar */
+    background-color: #ffffff;
+    z-index: 4;
+    overflow: visible; /* Pastikan daun yang menyembul ke atas tidak terpotong */
+}
+
+
+.wave-decoration {
+    position: absolute;
+    /* Naikkan posisinya tepat sedikit di atas permukaan kotak info */
+    top: -115px; 
+    left: 0;
+    width: 100%;
+    height: 120px; 
+    
+    background-image: url('../img/daun.jpg'); 
+    background-repeat: repeat-x; 
+    background-position: center bottom;
+    
+    /* SOLUSI 1: Ukuran daun dibuat proporsional pas (tinggi 120px) agar tidak raksasa */
+    background-size: auto 120px; 
+    
+    /* SOLUSI 2: Naikkan kejelasan gambar daun (dari 0.20 menjadi 0.85) agar tegas seperti target */
+    opacity: 0.50; 
+    
+    z-index: 3;
+    transform: scaleX(1);
+    pointer-events: none;
+
+    /* SOLUSI 3: Efek memudar halus hanya di bagian ujung atas daun (menghilangkan garis potong) */
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 100%) !important;
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 100%) !important;
+}
+
+/* ============ KOTAK PUTIH INFO (KECIL, RAMPING, & PASTI DI TENGAH) ============ */
+/* ============ KOTAK PUTIH INFO (LEBAR ASLI & TETAP DI TENGAH) ============ */
+.info-card-custom {
+    background: #ffffff !important;
+    border-radius: 20px !important;
+    
+    /* KITA KEMBALIKAN KE LEBAR ASLI: 860px agar pas dan tidak kekecilan */
+    max-width: 860px !important;        
+    padding: 40px 50px !important;      /* Ketebalan dalam kotak kembali normal */
+    
+    position: relative !important;
+    /* Menjaga kotak tetap menggantung ke atas dan posisinya PAS DI TENGAH */
+    margin: -60px auto 0 auto !important; 
+    
+    z-index: 5 !important;
+    box-shadow: -10px 15px 30px rgba(0, 0, 0, 0.15), 0 5px 10px rgba(0, 0, 0, 0.05) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ============ TEKS DI DALAM KOTAK INFO ============ */
+.info-card-text {
+    font-size: 1.1rem !important;      /* Ukuran huruf kembali normal */
+    line-height: 1.8 !important;        
+    color: #1a1a1a !important;
+    font-weight: 400 !important;
+}
+/* ---------- ARTIKEL ---------- */
+.artikel-title { color: var(--green-dark); font-size: var(--fs-section-title); }
+
+/* GRID MURNI, TIDAK BERGANTUNG BOOTSTRAP */
+.artikel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+@media (max-width: 900px) {
+    .artikel-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+    .artikel-grid { grid-template-columns: 1fr; }
+}
+
+.artikel-card {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(30, 46, 30, 0.08);
+    border: 1px solid #f0f1ec;
+    background: #fff;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.artikel-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(30,46,30,.14); }
+
+.artikel-card__img { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+.artikel-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.artikel-card:hover .artikel-card__img img { transform: scale(1.06); }
+
+.artikel-card__body { padding: 18px 16px 22px; text-align: center; }
+.artikel-card__title { font-size: var(--fs-card-title); font-weight: 600; margin: 0; line-height: 1.4; }
+
+
+
+/* ============ HALAMAN DETAIL ARTIKEL ============ */
+
+#detailView {
+      overflow-anchor: none;
+  }
+  
+.detail-hero {
+    height: 390px;
+    margin-top: 55px;
+    overflow: hidden;
+}
+.detail-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.detail-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,.15) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.75) 100%);
+}
+.detail-back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.7);
+    background: rgba(0,0,0,.25);
+    color: #fff;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+.detail-back-btn:hover { background: rgba(0,0,0,.45); }
+
+.detail-hero-caption {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 22px;
+    z-index: 4;
+}
+.detail-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.9);
+    color: var(--green-dark);
+    font-weight: 600;
+    font-size: .85rem;
+    padding: 5px 16px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+.detail-title {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+
+.detail-quote-box {
+    background: #fff;
+    border-left: 5px solid var(--green-mid);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(30,46,30,.1);
+    padding: 22px 28px;
+    margin-top: 28px;
+    margin-bottom: 32px;
+    font-style: italic;
+    color: #333;
+}
+
+.detail-content {
+    max-width: 820px;
+    margin: 0 0 60px;
+}
+.detail-heading {
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-top: 28px;
+    margin-bottom: 12px;
+}
+.detail-text {
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+.detail-list {
+    color: #22291f;
+    line-height: 2;
+    font-size: 1rem;
+    padding-left: 1.2rem;
+}
+
+
+.detail-cta {
+    padding: 50px 20px 40px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+.detail-cta h2 { font-size: 1.7rem; font-weight: 900; }
+
+.detail-social-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+.detail-social-icon:hover { background: rgba(255,255,255,.25); }
+
+@media (max-width: 600px) {
+    .detail-hero { height: 260px; }
+    .detail-title { font-size: 1.2rem; }
+}
+
+/* Modal Daftar Relawan - Style Baru */
+.modal-relawan .modal-content {
+    border-radius: 1.25rem;
+    border: none;
+}
+
+.modal-relawan .modal-header {
+    background-color: #ffffff !important;
+    color: #000 !important;
+    border-bottom: none;
+    padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+}
+
+.modal-relawan .modal-header h1 {
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.modal-relawan .modal-body {
+    padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+}
+
+.modal-relawan label {
+    color: #20623E;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.modal-relawan .form-control,
+.modal-relawan .form-select {
+    border-radius: 0.9rem;
+    border: 1px solid #D9DDD8;
+    padding: 0.7rem 1rem;
+}
+
+.modal-relawan .form-control:focus,
+.modal-relawan .form-select:focus {
+    border-color: #20623E;
+    box-shadow: 0 0 0 0.2rem rgba(32,98,62,0.15);
+}
+
+/* Pengalaman Relawan - button pilihan */
+.pengalaman-btn {
+    border: 1px solid #D9DDD8;
+    border-radius: 0.9rem;
+    background-color: #fff;
+    color: #333;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    transition: all .15s ease-in-out;
+}
+
+.pengalaman-btn:hover {
+    border-color: #20623E;
+}
+
+.pengalaman-btn.active {
+    background-color: #20623E;
+    border-color: #20623E;
+    color: #fff;
+}
+
+.modal-relawan .form-check-label {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.modal-relawan .modal-footer {
+    border-top: none;
+    padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+}
+
+.modal-relawan .btn-batal-relawan {
+    background-color: #B33A3A;
+    border-color: #B33A3A;
+    color: #fff;
+    flex: 1;
+}
+
+.modal-relawan .btn-daftar-relawan {
+    background-color: #20623E;
+    border-color: #20623E;
+    color: #fff;
+    flex: 1;
+}
+
+/* Modal Sukses */
+.modal-check-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #20623E;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+}
+
+.btn-hijau-outline {
+    color: #ffffff;
+    background-color: #20623E;
+    border: 1px solid #20623E;
+    transition: color .12s ease-in-out, background-color .12s ease-in-out, box-shadow .12s ease-in-out, border-color .12s ease-in-out, transform .06s ease;
+}
+.btn-hijau-outline:hover,
+.btn-hijau-outline:focus {
+    color: #ffffff;
+    background-color: #184a2f;
+    border-color: #13331f;
+    box-shadow: 0 0 0 0.2rem rgba(32,98,62,0.22);
+}
+
+#modal-register .modal-dialog {
+    margin-top: 100px;
+    margin-bottom: 40px;
+}

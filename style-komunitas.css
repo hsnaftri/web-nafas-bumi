@@ -1,0 +1,227 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    padding-top: 30px;
+}
+
+.btn-hijau-custom {
+    background-color: #20623E;
+    border-color: #20623E;
+    color: #fff;
+}
+
+.btn-hijau-custom:hover {
+    background-color: #184a2f;
+    border-color: #184a2f;
+    color: #fff;
+}
+
+/* Green outline button that preserves Bootstrap hover/active effects */
+.btn-hijau-outline {
+    color: #ffffff;
+    background-color: #20623E;
+    border: 1px solid #20623E;
+    transition: color .12s ease-in-out, background-color .12s ease-in-out, box-shadow .12s ease-in-out, border-color .12s ease-in-out, transform .06s ease;
+}
+.btn-hijau-outline:hover,
+.btn-hijau-outline:focus {
+    color: #ffffff;
+    background-color: #184a2f;
+    border-color: #13331f;
+    box-shadow: 0 0 0 0.2rem rgba(32,98,62,0.22);
+}
+.btn-hijau-outline:active,
+.btn-hijau-outline.active,
+.btn-hijau-outline:focus:not(:hover),
+.btn-hijau-outline:focus-visible {
+    color: #20623E;
+    background-color: #ffffff;
+    border-color: #20623E;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.12);
+    transform: translateY(1px);
+}
+.btn-hijau-outline:disabled {
+    opacity: 0.65;
+}
+
+
+
+/* Testimoni Card */
+.card.testi-card {
+    background-color: #E3EAE1 !important;
+    border: none;
+    border-radius: 1.25rem;
+    padding: 0.5rem;
+}
+
+.testi-avatar {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.testi-avatar i {
+    font-size: 2rem;
+    color: #20623E;
+}
+
+.testi-name {
+    color: #20623E;
+    font-weight: 700;
+}
+
+.testi-lokasi {
+    color: #4B5F55;
+    font-size: 0.60rem;
+}
+
+.testi-text {
+    color: #33403A;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin-top: 0.5rem;
+}
+
+.bintang {
+    color: #F4B400;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.modal-check-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--hijau);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+}
+
+#modal-register .modal-dialog,
+#modal-success .modal-dialog {
+    margin-top: 120px;
+}
+
+.section-bertemu {
+    background-color: #F3F5F2;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-top: 60px;      /* jarak dari gambar ke kotak hijau */
+    padding-top: 60px;     /* jarak dari atas kotak ke tulisan */
+    padding-bottom: 80px;
+}
+
+.card-alasan {
+    border: 1px solid #D9DDD8 !important;
+}
+
+/* Modal Daftar Relawan - Style Baru */
+.modal-relawan .modal-content {
+    border-radius: 1.25rem;
+    border: none;
+}
+
+.modal-relawan .modal-header {
+    background-color: #ffffff !important;
+    color: #000 !important;
+    border-bottom: none;
+    padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+}
+
+.modal-relawan .modal-header h1 {
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.modal-relawan .modal-body {
+    padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+}
+
+.modal-relawan label {
+    color: #20623E;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.modal-relawan .form-control,
+.modal-relawan .form-select {
+    border-radius: 0.9rem;
+    border: 1px solid #D9DDD8;
+    padding: 0.7rem 1rem;
+}
+
+.modal-relawan .form-control:focus,
+.modal-relawan .form-select:focus {
+    border-color: #20623E;
+    box-shadow: 0 0 0 0.2rem rgba(32,98,62,0.15);
+}
+
+/* Pengalaman Relawan - button pilihan */
+.pengalaman-btn {
+    border: 1px solid #D9DDD8;
+    border-radius: 0.9rem;
+    background-color: #fff;
+    color: #333;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    transition: all .15s ease-in-out;
+}
+
+.pengalaman-btn:hover {
+    border-color: #20623E;
+}
+
+.pengalaman-btn.active {
+    background-color: #20623E;
+    border-color: #20623E;
+    color: #fff;
+}
+
+.modal-relawan .form-check-label {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.modal-relawan .modal-footer {
+    border-top: none;
+    padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+}
+
+.modal-relawan .btn-batal-relawan {
+    background-color: #B33A3A;
+    border-color: #B33A3A;
+    color: #fff;
+    flex: 1;
+}
+
+.modal-relawan .btn-daftar-relawan {
+    background-color: #20623E;
+    border-color: #20623E;
+    color: #fff;
+    flex: 1;
+}
+
+footer {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-top: 60px;   
+}
